@@ -218,12 +218,12 @@ Tara host test: host-balance coefficient with temperature,0.4833209892051778,78,
 "Tara host test: partial rank correlation, D vs host balance given temperature",0.5924631139593772,78,,,1.3781033733649722e-08,,host_test/scripts/03_specificity.py
 "Tara host test: partial rank correlation, D vs temperature given host balance",0.392859904217457,78,,,0.00040905341174,,host_test/scripts/03_specificity.py
 Tara host test: rank of focal pair among protist-group pairs,7.0,210,,,,pairs with larger |rho|: 0.029; median |rho| 0.432,host_test/scripts/03_specificity.py
-Tara cross-match: Prasinoviridae PolB share vs Mamiellophyceae 18S share (rho),0.76820335435137,78,,,2.2445912838167267e-16,recruitment at full sequencing depth,v59_crossmatch_full_depth.py
-Tara cross-match: Mesomimiviridae PolB share vs Prymnesiophyceae 18S share (rho),0.27793725262079694,78,,,0.013747370220372892,recruitment at full sequencing depth,v59_crossmatch_full_depth.py
+Tara cross-match: Prasinoviridae PolB share vs Mamiellophyceae 18S share (rho),0.76820335435137,78,,,2.2445912838167267e-16,recruitment at full sequencing depth,crossmatch_full_depth.py
+Tara cross-match: Mesomimiviridae PolB share vs Prymnesiophyceae 18S share (rho),0.27793725262079694,78,,,0.013747370220372892,recruitment at full sequencing depth,crossmatch_full_depth.py
 "Tara post hoc: Spearman rho, D vs log10 Mamiellophyceae share",-0.7343921900883926,78,,,,exploratory,host_test (post hoc)
 "Tara post hoc, non-Arctic: R2 temperature / Mamiellophyceae share / both",0.48259583126476957,59,,,0.2374661677188263,R2 temperature 0.230; Mamiellophyceae 0.441; P is for temperature with Mamiellophyceae share in the model,host_test (post hoc)
 Tara 4-million-read-pair subsample vs D (Pearson r),0.9720601258535553,191,,,,"4 million read pairs per sample; fastp, CoverM 0.7.0 BWA-MEM; MAE 0.106",replay_exact/scripts/replay_one.sh
-Tara full-depth recruitment vs D (Pearson r),0.998605,196,,,,MAE 0.011; Supplementary Table 19,v59_crossmatch_full_depth.py
+Tara full-depth recruitment vs D (Pearson r),0.998605,196,,,,MAE 0.011; Supplementary Table 19,crossmatch_full_depth.py
 SPOT phylotypes of the two orders with a Tara thermal affinity,769.0,962,,,,Supplementary Table 20; cross-scale phylotype table-11-15/01_within_order_cross_scale.py,
 "Within-Imitervirales mean thermal affinity, heatwave event shift (degC)",1.2025550268487193,65,,,0.0476190476190476,Supplementary Table 20; cross-scale phylotype table-11-15/01_within_order_cross_scale.py; rank 1/21,
 "Within-Algavirales mean thermal affinity, heatwave event shift (degC)",1.9545139117965162,65,,,0.0476190476190476,Supplementary Table 20; cross-scale phylotype table-11-15/01_within_order_cross_scale.py; rank 1/21,
@@ -239,12 +239,12 @@ SPOT phylotypes of the two orders with a Tara thermal affinity,769.0,962,,,,Supp
 SPOT 0.2-1.2 um 18S: 2015 season-adjusted Mamiellophyceae share (fold vs other years),0.5420226765786252,96,,,0.0666666666666666,host_test/scripts/09_spot_dp_18S_host.py; rank 1/15,
 SPOT 0.2-1.2 um 18S: 2015 season-adjusted Micromonas share (fold vs other years),0.34197354822960846,96,,,0.0666666666666666,host_test/scripts/09_spot_dp_18S_host.py; rank 1/15,
 "SPOT seasonal cycle, Algavirales share vs Mamiellophyceae 18S share, Spearman rho",0.06293706293706294,12,,,0.8459309212287789,Supplementary Table 20; host_test/scripts/08_spot_host_genus_lag_season.py,
-Final ensemble (ridge + random forest): pooled leave-one-basin-out R2,0.3719938125872123,196,,,,inner tuning grouped by station,ensemble_v60/12_assemble.py
-Superseded 14-model ensemble: nested station-blocked R2,0.6344519801735995,196,,,,for comparison,ensemble_v60/12_assemble.py
-Superseded 14-model ensemble: pooled leave-one-basin-out R2,0.42777172462833346,196,,,,for comparison,ensemble_v60/12_assemble.py
-Effective number of independent models among the 14 candidates,1.1862954549803502,14,,,,participation ratio of the eigenvalues of the out-of-fold error correlation matrix,ensemble_v60/12_assemble.py
-"Final vs 14-model ensemble, grid-cell D: mean r",0.9932195417878541,8,,,,"mean |dD| 0.049; four models, 2000s and 2090s",ensemble_v60/12_assemble.py
-"Glycolysis, upper bound (genomes with unnamed glycolysis hits counted positive): prevalence",0.2590 vs 0.0988,139/81,,,np.float64(0.004807401047168125),"Fisher exact, unadjusted",v64_glycolysis.py
-"Glycolysis, earlier all-labels definition: prevalence",0.4820 vs 0.1111,139/81,,,np.float64(1.1183497223218066e-08),"Fisher exact, unadjusted; superseded",v64_glycolysis.py
-Cold-shock proteins: prevalence Imitervirales vs Algavirales,0.6403 vs 0.0000,139/81,,,1.240646690901874e-24,Fisher exact; BH across 25 traits,v65_cold_shock.py
-Cold-shock proteins: Mantel-Haenszel common odds ratio (recovery strata 4-6),inf,139/81,,,2.2297609222585677e-20,Cochran-Mantel-Haenszel P; no Algavirales genome positive,v65_cold_shock.py
+Final ensemble (ridge + random forest): pooled leave-one-basin-out R2,0.3719938125872123,196,,,,inner tuning grouped by station,assemble_ensemble.py
+Superseded 14-model ensemble: nested station-blocked R2,0.6344519801735995,196,,,,for comparison,assemble_ensemble.py
+Superseded 14-model ensemble: pooled leave-one-basin-out R2,0.42777172462833346,196,,,,for comparison,assemble_ensemble.py
+Effective number of independent models among the 14 candidates,1.1862954549803502,14,,,,participation ratio of the eigenvalues of the out-of-fold error correlation matrix,assemble_ensemble.py
+"Final vs 14-model ensemble, grid-cell D: mean r",0.9932195417878541,8,,,,"mean |dD| 0.049; four models, 2000s and 2090s",assemble_ensemble.py
+"Glycolysis, upper bound (genomes with unnamed glycolysis hits counted positive): prevalence",0.2590 vs 0.0988,139/81,,,np.float64(0.004807401047168125),"Fisher exact, unadjusted",glycolysis.py
+"Glycolysis, earlier all-labels definition: prevalence",0.4820 vs 0.1111,139/81,,,np.float64(1.1183497223218066e-08),"Fisher exact, unadjusted; superseded",glycolysis.py
+Cold-shock proteins: prevalence Imitervirales vs Algavirales,0.6403 vs 0.0000,139/81,,,1.240646690901874e-24,Fisher exact; BH across 25 traits,cold_shock.py
+Cold-shock proteins: Mantel-Haenszel common odds ratio (recovery strata 4-6),inf,139/81,,,2.2297609222585677e-20,Cochran-Mantel-Haenszel P; no Algavirales genome positive,cold_shock.py
