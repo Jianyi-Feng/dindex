@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use the D-index or this code, please cite the manuscript and this repository."
+title: "dindex: a bounded two-group dominance index for marine giant-virus communities"
+abstract: >-
+  Python and R implementation of the D-index, D = (I - A)/(I + A) = tanh(0.5 ln(I/A)) for I, A > 0,
+  a bounded two-group dominance index developed for marine giant-virus communities (equal to
+  tanh(0.5 ln(P/M)) when
+  both groups are present), with quality-control flags,
+  count-based and bootstrap intervals, and calibration helpers (environmental sensitivity, the
+  value of the driver at which D = 0, and seasonal-baseline anomalies). This repository also
+  contains the analysis and figure code for the accompanying manuscript on an
+  Imitervirales-Algavirales balance in marine giant-virus communities.
+type: software
+license: MIT
+version: "0.1.2"
+date-released: "2026-11-24"
+repository-code: "https://github.com/Jianyi-Feng/dindex"
+url: "https://github.com/Jianyi-Feng/dindex"
+
+authors:
+  - family-names: Feng
+    given-names: Jianyi
+    affiliation: "Department of Ocean Science and Engineering, Southern University of Science and Technology, Shenzhen, China"
+  - family-names: Hou
+    given-names: Shengwei
+    affiliation: "Department of Ocean Science and Engineering, Southern University of Science and Technology, Shenzhen, China"
+    orcid: ""
+  - family-names: Fuhrman
+    given-names: Jed A.
+    affiliation: "Department of Biological Sciences, University of Southern California, Los Angeles, CA, USA"
+
+contact:
+  - family-names: Hou
+    given-names: Shengwei
+    email: "housw@sustech.edu.cn"
+
+keywords:
+  - compositional data analysis
+  - log-ratio
+  - metagenomics
+  - microbial ecology
+  - marine giant viruses
+  - climate change indicator
+  - Nucleocytoviricota
+
+references:
+  - type: article
+    title: "Recurrent warming-associated shifts in marine giant-virus dominance across scales"
+    authors:
+      - family-names: Feng
+        given-names: Jianyi
+      - family-names: Hou
+        given-names: Shengwei
+      - family-names: Fuhrman
+        given-names: Jed A.
+    status: submitted
+    journal: Nature

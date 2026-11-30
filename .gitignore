@@ -1,0 +1,41 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ---- R ----
+.Rhistory
+.RData
+.Rproj.user/
+
+# ---- generated files (scripts write into outputs/; not tracked) ----
+outputs/
+
+# ---- large binaries (archived with the data; see the Data section of README) ----
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.zip
+*.tar
+*.docx
+*.pdf
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
