@@ -20,7 +20,7 @@ DATASET_LABEL	symbol
 COLOR	#ff0000
 
 #shapes for each field column; possible choices are
-#1: rectangle
+#1: rectangle 
 #2: circle
 #3: star
 #4: right pointing triangle
@@ -81,7 +81,7 @@ FIELD_LABELS	f1
 #symbol height factor; Default symbol height will be slightly less than the available space between leaves, but you can set a multiplication factor here to increase/decrease it (values from 0 to 1 will decrease it, values above 1 will increase it)
 #HEIGHT_FACTOR,1
 
-#increase/decrease the spacing between individual levels, when there is more than one binary level defined
+#increase/decrease the spacing between individual levels, when there is more than one binary level defined 
 #SYMBOL_SPACING,10
 
 #vertical and horizontal grids can be displayed connecting the shapes

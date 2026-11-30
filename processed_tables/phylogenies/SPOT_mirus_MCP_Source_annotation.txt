@@ -61,7 +61,7 @@ DATASET_LABEL	Source
 #left margin, used to increase/decrease the spacing to the next dataset. Can be negative, causing datasets to overlap.
 #MARGIN 0
 
-#border width; if set above 0, a border of specified width (in pixels) will be drawn around the color strip
+#border width; if set above 0, a border of specified width (in pixels) will be drawn around the color strip 
 #BORDER_WIDTH 0
 
 #border color; used when BORDER_WIDTH is above 0
