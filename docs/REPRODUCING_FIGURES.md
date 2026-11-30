@@ -19,7 +19,7 @@ repository: processed_tables/                deposited outputs (authoritative)
         └── cmip6_gridded_fields/            2° CMIP6 gridded fields (three .npz arrays)
         │  figures/build/*.py                  production figure scripts (main Figs. 1–5, Extended Data Figs. 1–9)
         ▼
-outputs/v73/  (PDF + PNG figures, regenerated per-figure source data; git-ignored)
+outputs/figures/  (PDF + PNG figures, regenerated per-figure source data; git-ignored)
 ```
 
 Nothing in this chain needs to be downloaded to inspect the tables or the figure code: the repository ships
@@ -72,7 +72,7 @@ The deposited `processed_tables/` are the authoritative outputs; the scripts tha
 |---|---|
 | `processed_tables/supplementary_data/` (Supplementary Data 1–14) | `analysis/assemble_supplementary_data.py` plus the analysis scripts that create the underlying tables (`tara_benchmarks.py`, `lobo_predictions.py`, `cmip6_analyses.py`, `genome_and_validation_tables.py`, the host-series and microdiversity outputs). Supplementary Data 14 (curated gene/pathway list) is a curated input table, not a computed output |
 | `processed_tables/supplementary_tables/` (Supplementary Tables 1–20) | produced by the analysis scripts listed in `analysis/README.md`; the gene/pathway glossary is built by `analysis/cmip6_fronts_table.py`, the association network and pN/pS tables by `analysis/pnps_and_network.py`, and the genome/model-validation tables by `analysis/genome_and_validation_tables.py` |
-| `processed_tables/figure_source_data/` (one workbook per figure) | the figure scripts (`figures/build/build_main.py`, `figures/build/build_ed.py`) write the per-panel tables they draw as `.pkl` files into `outputs/v73/`; the deposited workbooks are the authoritative copies of those tables |
+| `processed_tables/figure_source_data/` (one workbook per figure) | the figure scripts (`figures/build/build_main.py`, `figures/build/build_ed.py`) write the per-panel tables they draw as `.pkl` files into `outputs/figures/`; the deposited workbooks are the authoritative copies of those tables |
 | `processed_tables/model_and_statistics/` | `analysis/inherited/dindex_analyses.py`, `analysis/tara_benchmarks.py`, `analysis/lobo_predictions.py`, `analysis/nested_cv_without_pigment.py`, the CMIP6 scripts and the audit scripts (`carbonate_sensitivity.py`, `tara_carbonate_table_audit.py`, `cmip6_units_check.py`) |
 | `processed_tables/genomes_and_microdiversity/` | `analysis/genome_and_validation_tables.py`, `analysis/pnps_and_network.py` and the inStrain-derived genome tables (from the MAGs in the figshare deposit) |
 | `processed_tables/phylogenies/` | tree files and metadata imported from the phylogenetic analysis of the NCLDV/Mirusviricota MAGs (raster trees are shown in Supplementary Figs. 1–2) |
@@ -83,7 +83,7 @@ The deposited `processed_tables/` are the authoritative outputs; the scripts tha
 The submitted figures are built by the scripts in `figures/build/`:
 
 ```bash
-python figures/build/build_main.py     # main Figs. 1–5  -> outputs/v73/*.pdf, *.png
+python figures/build/build_main.py     # main Figs. 1–5  -> outputs/figures/*.pdf, *.png
 python figures/build/build_ed.py       # Extended Data Figs. 1–9
 python figures/build/qa_figures.py     # Nature-spec check of the PDFs
 ```
