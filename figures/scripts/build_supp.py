@@ -99,7 +99,7 @@ def s1():
     tips, th, r, R, dth = layout(tr)
     OC = {'Imitervirales': G.IMI, 'Algavirales': G.ALG, 'Pimascovirales': '#3D4A63',
           'Pandoravirales': '#7A879B', 'Chitovirales': '#A9B3C2', 'Asfuvirales': '#D0D6DF'}
-    ax = polar(fig, [0.035, 0.02, 0.465, 0.9])
+    ax = polar(fig, [0.035, 0.09, 0.465, 0.86])
     draw_tree(ax, tr, th, r, lambda c: OC[tax.Order[c.name]] if tax.Order[c.name] in ('Imitervirales', 'Algavirales') else '#3D4A63')
     sup = [(th[c], r[c]) for c in tr.get_nonterminals() if support(c) > 95]
     ax.scatter([a for a, _ in sup], [b for _, b in sup], s=0.35, color=DK, lw=0, zorder=3, alpha=0.7)
@@ -145,7 +145,7 @@ def s1():
     else:
         tb.root_at_midpoint()
     tips, th, r, R, dth = layout(tb)
-    ax = polar(fig, [0.505, 0.02, 0.48, 0.9])
+    ax = polar(fig, [0.505, 0.09, 0.48, 0.86])
     draw_tree(ax, tb, th, r, lambda c: DK, lw=0.35)
     sup = [(th[c], r[c]) for c in tb.get_nonterminals() if support(c) > 95]
     ax.scatter([a for a, _ in sup], [b for _, b in sup], s=1.6, color=DK, lw=0, zorder=3, alpha=0.7)
@@ -260,32 +260,42 @@ DECS = [f'{y}-{y + 9}' for y in range(2000, 2100, 10)]
 def s3():
     G.use(1.10)
     import cartopy.crs as ccrs, cartopy.feature as cf
-    mp = pd.read_excel(SD / 'SupplementaryFig3_source_data.xlsx', 'a_f_maps_2deg')
-    lon2 = -179 + 2 * np.arange(180); lat2 = -89 + 2 * np.arange(90)
+    z = np.load(SD / 'SupplementaryFig3_model_maps.npz')
+    ESMS = [str(x) for x in z['esms']]; DECS = [str(x) for x in z['decs']]
+    ORDERS = [str(x) for x in z['orders']]; maps = z['maps']
+    lon2 = z['lon']; lat2 = z['lat']; LON, LAT = np.meshgrid(lon2, lat2)
     prof = pd.read_excel(SD / 'SupplementaryFig3_source_data.xlsx', 'g_latitudinal')
     traj = pd.read_excel(SD / 'SupplementaryFig3_source_data.xlsx', 'h_i_bands_decadal')
     BAND = ['(-90, -75]', '(-75, -60]', '(-60, -45]', '(-45, -30]', '(-30, -15]', '(-15, 0]',
             '(0, 15]', '(15, 30]', '(30, 45]', '(45, 60]', '(60, 75]', '(75, 90]']
     traj['band_i'] = traj.band.map({b: i for i, b in enumerate(BAND)})
-    def grid(col):
-        z = mp.pivot_table(index='lat', columns='lon', values=col, aggfunc='mean')
-        return z.reindex(index=lat2, columns=lon2).values
-    M = {(o, d): grid(f'{o}_{d}') for o in ('Imitervirales', 'Algavirales') for d in ('2000s', '2090s')}
-    DL = {o: M[(o, '2090s')] - M[(o, '2000s')] for o in ('Imitervirales', 'Algavirales')}
+    with np.errstate(invalid='ignore'):
+        M = {(o, d): np.nanmean(np.stack([maps[i, j, k] for i in range(len(ESMS))]), 0)
+             for k, o in enumerate(ORDERS) for j, d in enumerate(DECS)}
+    st = {o: np.stack([maps[i, 1, k] - maps[i, 0, k] for i in range(len(ESMS))]) for k, o in enumerate(ORDERS)}
+    fin = {o: np.all(np.isfinite(x), 0) for o, x in st.items()}
+    agree = {o: fin[o] & (np.all(st[o] > 0, 0) | np.all(st[o] < 0, 0)) for o in ORDERS}
+    DL = {o: M[(o, DECS[1])] - M[(o, DECS[0])] for o in ORDERS}
     lim = float(np.nanpercentile(np.abs(np.concatenate([DL[o][np.isfinite(DL[o])] for o in DL])), 99))
     vmax = max(np.nanmax(m) for m in M.values())
-    seq = {o: mpl.colors.LinearSegmentedColormap.from_list('s' + o, ['#FFFFFF', G.IMI if o.startswith('I') else G.ALG]) for o in DL}
-    div = {o: mpl.colors.LinearSegmentedColormap.from_list('d' + o, ['#5F6B7A', '#F7F7F7', G.IMI if o.startswith('I') else G.ALG]) for o in DL}
-    fig = G.figure(183, 134); pc = ccrs.PlateCarree(); let = iter('abcdefghi')
-    for r, o in enumerate(('Imitervirales', 'Algavirales')):
+    seq = {'Imitervirales': mpl.colors.LinearSegmentedColormap.from_list('i', ['#FFFFFF', G.IMI]),
+           'Algavirales': mpl.colors.LinearSegmentedColormap.from_list('a', ['#FFFFFF', G.ALG])}
+    div = {'Imitervirales': mpl.colors.LinearSegmentedColormap.from_list('di', ['#5F6B7A', '#F7F7F7', G.IMI]),
+           'Algavirales': mpl.colors.LinearSegmentedColormap.from_list('da', ['#5F6B7A', '#F7F7F7', G.ALG])}
+    fig = G.figure(183, 150); pc = ccrs.PlateCarree(); let = iter('abcdefghi'); axes = []
+    for r, o in enumerate(ORDERS):
         y0 = 0.785 - r * 0.27
-        for k, (dec, ttl) in enumerate((('2000s', '2000s'), ('2090s', '2090s'), (None, 'change, 2000s to 2090s'))):
+        for k, ttl in enumerate(('2000s', '2090s', 'change, 2000s to 2090s')):
             ax = fig.add_axes([0.02 + k * 0.33, y0, 0.3, 0.175], projection=ccrs.Robinson(central_longitude=-160))
             ax.set_global(); ax.spines['geo'].set_linewidth(0.5)
-            if dec:
-                pm = ax.pcolormesh(lon2, lat2, M[(o, dec)], cmap=seq[o], vmin=0, vmax=vmax, transform=pc, rasterized=True, shading='nearest')
+            if k < 2:
+                pm = ax.pcolormesh(lon2, lat2, M[(o, DECS[k])], cmap=seq[o], vmin=0, vmax=vmax,
+                                   transform=pc, rasterized=True, shading='nearest')
             else:
-                pm = ax.pcolormesh(lon2, lat2, DL[o], cmap=div[o], vmin=-lim, vmax=lim, transform=pc, rasterized=True, shading='nearest')
+                pm = ax.pcolormesh(lon2, lat2, DL[o], cmap=div[o], vmin=-lim, vmax=lim,
+                                   transform=pc, rasterized=True, shading='nearest')
+                dis = fin[o] & ~agree[o]
+                ax.scatter(LON[dis][::2], LAT[dis][::2], s=0.18, color=DK, lw=0, transform=pc, zorder=3)
             ax.add_feature(cf.LAND, facecolor='#CFCFCF', lw=0, zorder=4)
             fig.text(0.02 + k * 0.33, y0 + 0.182, next(let), fontsize=8, fontweight='bold')
             fig.text(0.05 + k * 0.33, y0 + 0.182, f'{o}, {ttl}', fontsize=7, fontweight='bold')
@@ -294,35 +304,34 @@ def s3():
                 cb = fig.colorbar(pm, cax=cax, orientation='horizontal', ticks=[0, 0.4, 0.8] if k == 1 else [-0.1, 0, 0.1])
                 cb.outline.set_linewidth(0.4); cax.tick_params(length=1.5, width=0.4, labelsize=5.5, pad=1)
                 cb.set_label('Predicted relative abundance' if k == 1 else 'Change in relative abundance', fontsize=5.5, labelpad=1)
-    ax = fig.add_axes([0.075, 0.135, 0.24, 0.285]); ax.axhline(0, color=LT, lw=0.5)
+    ag = fig.add_axes([0.075, 0.135, 0.24, 0.285]); ag.axhline(0, color=LT, lw=0.5)
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for dec, ls in (('2000-2009', '-'), ('2090-2099', (0, (3, 1.5)))):
             g_ = prof[(prof.order == o) & (prof.decade == dec)].groupby('lat1').v.mean()
-            ax.plot(g_.values, g_.index, color=c, ls=ls, lw=0.9)
-    ax.set_xlabel('Predicted relative abundance'); ax.set_ylabel('Latitude (°)'); ax.set_yticks(range(-90, 91, 30))
-    ax.set_title('Zonal means'); ax.set_xlim(0.1, 1.0); ax.set_xticks([0.2, 0.4, 0.6])
-    ax.legend(handles=[Line2D([], [], color=DK, label='2000s'), Line2D([], [], color=DK, ls=(0, (3, 1.5)), label='2090s')],
-              loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0); ag = ax
-    ax = fig.add_axes([0.435, 0.135, 0.22, 0.285]); ax.axvline(0, color=DK, lw=0.4)
+            ag.plot(g_.values, g_.index, color=c, ls=ls, lw=0.9)
+    ag.set_xlabel('Predicted relative abundance'); ag.set_ylabel('Latitude (\u00b0)'); ag.set_yticks(range(-90, 91, 30))
+    ag.set_title('Zonal means', loc='left', x=0.10); ag.set_xlim(0.1, 1.0); ag.set_xticks([0.2, 0.4, 0.6])
+    ag.legend(handles=[Line2D([], [], color=DK, label='2000s'), Line2D([], [], color=DK, ls=(0, (3, 1.5)), label='2090s')],
+              loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0)
+    ah = fig.add_axes([0.435, 0.135, 0.22, 0.285]); ah.axvline(0, color=DK, lw=0.4)
     bl = [f'{abs(lo)}-{abs(lo + 15)}° ' + ('S' if lo < 0 else 'N') for lo in range(-90, 90, 15)]
     for j, (o, c) in enumerate((('Imitervirales', G.IMI), ('Algavirales', G.ALG))):
         d0 = traj[(traj.order == o) & (traj.decade == '2000-2009')].groupby('band_i').v.mean()
         d1 = traj[(traj.order == o) & (traj.decade == '2090-2099')].groupby('band_i').v.mean()
-        ax.barh(np.arange(12) + (0.19 if j == 0 else -0.19), (d1 - d0).reindex(range(12)).values, 0.38, color=c, lw=0)
-    ax.set_yticks(range(12)); ax.set_yticklabels(bl, fontsize=5.5)
-    ax.set_xlabel('Change in relative abundance'); ax.set_title('Change by latitude band'); ah = ax
-    ax = fig.add_axes([0.75, 0.135, 0.235, 0.285])
+        ah.barh(np.arange(12) + (0.19 if j == 0 else -0.19), (d1 - d0).reindex(range(12)).values, 0.38, color=c, lw=0)
+    ah.set_yticks(range(12)); ah.set_yticklabels(bl, fontsize=5.5)
+    ah.set_xlabel('Change in relative abundance'); ah.set_title('Change by latitude band', loc='left', x=0.10)
+    ai = fig.add_axes([0.75, 0.135, 0.235, 0.285])
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
-        for e in sorted(traj.ESM.unique()):
+        for e in ESMS:
             g_ = traj[(traj.order == o) & (traj.ESM == e) & (traj.band_i == 9)].sort_values('year')
-            ax.plot(g_.year, g_.v, color=c, lw=0.6, marker=G.ESM[e]['marker'], ms=2.6, mfc='white', mew=0.6)
-    ax.set_xlabel('Decade (mid-year)'); ax.set_ylabel('Predicted relative abundance')
-    ax.set_title('Trajectories, 45-60° N')
-    ax.legend(handles=[Line2D([], [], ls='none', marker=G.ESM[e]['marker'], mfc='white', mec=DK, ms=2.8, mew=0.6, label=e)
-                       for e in sorted(traj.ESM.unique())], loc='center left', bbox_to_anchor=(0, 0.47),
-              fontsize=5.3, handletextpad=0.1, labelspacing=0.2); ai = ax
-    for _a, _s, _t in ((ag, 'g', 'Zonal means'), (ah, 'h', 'Change by latitude band'), (ai, 'i', 'Trajectories, 45-60 N')):
-        _b = _a.get_position(); _a.set_title(_t, loc='left', x=0.10)
+            ai.plot(g_.year, g_.v, color=c, lw=0.6, marker=G.ESM[e]['marker'], ms=2.6, mfc='white', mew=0.6)
+    ai.set_xlabel('Decade (mid-year)'); ai.set_ylabel('Predicted relative abundance')
+    ai.set_title('Trajectories, 45-60 N', loc='left', x=0.10)
+    ai.legend(handles=[Line2D([], [], ls='none', marker=G.ESM[e]['marker'], mfc='white', mec=DK, ms=2.8, mew=0.6, label=e) for e in ESMS],
+              loc='center left', bbox_to_anchor=(0, 0.47), fontsize=5.3, handletextpad=0.1, labelspacing=0.2)
+    for _a, _s in ((ag, 'g'), (ah, 'h'), (ai, 'i')):
+        _b = _a.get_position()
         fig.text(_b.x0 - 0.014, _b.y1 + 0.008, _s, fontsize=8, fontweight='bold', va='center')
     G.save(fig, str(OUT / 'SupplementaryFig3_projected_components'))
 
@@ -389,7 +398,7 @@ def s4():
     tiers = [t for t in list('ABCDE') if t in set(a['tier'])]
     fig = G.figure(183, 78)
     gs = fig.add_gridspec(1, 3, left=0.075, right=0.985, top=0.855, bottom=0.165,
-                          wspace=0.55, width_ratios=[1.1, 0.85, 1.5])
+                          wspace=0.42, width_ratios=[1.18, 0.72, 1.5])
 
     ax = fig.add_subplot(gs[0])
     for u, ls, mk in (('genome', '-', 's'), ('gene', (0, (3, 1.5)), 'o')):
@@ -418,7 +427,7 @@ def s4():
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
     ax.set_xlabel("Cliff's delta (I - A)")
     ax.set_title('Order effect', loc='left', x=0.16)
-    ax.legend(loc='center left', bbox_to_anchor=(-0.01, 0.31), fontsize=G.fs(4.2),
+    ax.legend(loc='center left', bbox_to_anchor=(0.42, 0.30), fontsize=G.fs(4.2),
               handletextpad=0.15, borderaxespad=0.0, frameon=False)
     _let(ax, 'b')
 
