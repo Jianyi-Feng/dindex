@@ -397,10 +397,9 @@ def s4():
     a['u'] = np.where(a['unit'].astype(str).str.startswith('genome'), 'genome', 'gene')
     tiers = [t for t in list('ABCDE') if t in set(a['tier'])]
     fig = G.figure(183, 78)
-    gs = fig.add_gridspec(1, 3, left=0.075, right=0.985, top=0.855, bottom=0.165,
-                          wspace=0.48, width_ratios=[1.02, 0.74, 1.5])
+    gs = None  # explicit positions below give panel b its own space
 
-    ax = fig.add_subplot(gs[0])
+    ax = fig.add_axes([0.065, 0.165, 0.230, 0.690])
     for u, ls, mk in (('genome', '-', 's'), ('gene', (0, (3, 1.5)), 'o')):
         d = a[a['u'] == u].drop_duplicates('tier').set_index('tier').loc[tiers]
         ax.plot(range(len(tiers)), d['median_I'], ls=ls, marker=mk, color=G.IMI, ms=2.8,
@@ -415,7 +414,7 @@ def s4():
               frameon=False, borderaxespad=0.1)
     _let(ax, 'a')
 
-    ax = fig.add_subplot(gs[1]); ax.axvline(0, color=LT, lw=0.5)
+    ax = fig.add_axes([0.415, 0.165, 0.140, 0.690]); ax.axvline(0, color=LT, lw=0.5)
     for u, off, kw in (('genome', -0.14, dict(marker='s', mfc=DK, mec=DK)),
                        ('gene', 0.14, dict(marker='o', mfc='white', mec=DK))):
         d = a[a['u'] == u].drop_duplicates('tier').set_index('tier').loc[tiers]
@@ -427,11 +426,11 @@ def s4():
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
     ax.set_xlabel("Cliff's delta (I - A)")
     ax.set_title('Order effect', loc='left', x=0.16)
-    ax.legend(loc='center left', bbox_to_anchor=(0.56, 0.30), fontsize=G.fs(4.1),
+    ax.legend(loc='center left', bbox_to_anchor=(0.62, 0.30), fontsize=G.fs(4.1),
               handletextpad=0.15, borderaxespad=0.0, frameon=False)
     _let(ax, 'b')
 
-    ax = fig.add_subplot(gs[2]); ax.axvline(0, color=LT, lw=0.5)
+    ax = fig.add_axes([0.775, 0.165, 0.205, 0.690]); ax.axvline(0, color=LT, lw=0.5)
     bp = _col(b, 'BH_P', 'BH_P_value', 'P_BH')
     d = b[(b['tier'] == 'D') & b[bp].notna()].copy().sort_values('cliffs_delta')
     for i, r in enumerate(d.itertuples()):
