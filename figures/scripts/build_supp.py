@@ -284,7 +284,7 @@ def s3():
            'Algavirales': mpl.colors.LinearSegmentedColormap.from_list('da', ['#5F6B7A', '#F7F7F7', G.ALG])}
     fig = G.figure(183, 125); pc = ccrs.PlateCarree(); let = iter('abcdefghi'); axes = []
     for r, o in enumerate(ORDERS):
-        y0 = 0.720 - r * 0.250
+        y0 = 0.720 - r * 0.265
         for k, ttl in enumerate(('2000s', '2090s', 'change, 2000s to 2090s')):
             ax = fig.add_axes([0.02 + k * 0.33, y0, 0.3, 0.175], projection=ccrs.Robinson(central_longitude=-160))
             ax.set_global(); ax.spines['geo'].set_linewidth(0.5)
