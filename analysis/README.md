@@ -66,11 +66,6 @@ the calendar-year bootstrap and the same-month comparisons are produced by
 
 ## Figures and checks
 
-`figures/make_figures.py` (main Figs. 1–5 and Extended Data Figs. 1, 2, 3, 5),
-`figures/make_extended_data_fig4.py`, `figures/make_supplementary_figs4_5_pnps_network.py`,
-`figures/make_supplementary_fig3_components.py` and `figures/build_supplementary_figures.py`
-regenerate the published panels and their per-figure source data into `outputs/`.
-
 `figures/scripts/` holds the Production scripts used for the submitted figures:
 `build_main.py` (main Figs. 1–5), `build_ed.py` (Extended Data Figs. 1–9), `gvstyle.py` (house style)
 and `qa_figures.py` (Nature-spec PDF check). `figures/scripts/README.md` maps every figure to its

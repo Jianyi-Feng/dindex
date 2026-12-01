@@ -204,7 +204,7 @@ for f in ["0.02–0.2 µm", "0.2–1.2 µm", "1.2–80 µm"]:
     rows.append(dict(statistic=f"per-genome median nucleotide diversity, Imitervirales vs Algavirales, {f}",
                      value=f"{a.median():.4f} vs {b.median():.4f}", n=f"{len(a)}/{len(b)}", ci_low=np.nan, ci_high=np.nan,
                      P=stats.mannwhitneyu(a, b, alternative="two-sided").pvalue, note="two-sided Mann-Whitney (Fig. 4c)",
-                     source_file="Supplementary Data 8", source_script="make_figures.py"))
+                     source_file="Supplementary Data 8", source_script="figures/scripts/build_main.py"))
 for r in pd.read_csv(P.resolve("analysis/tara_oof_permutation_importance.csv")).itertuples(index=False):
     rows.append(dict(statistic=f"out-of-fold permutation importance (loss of R2), {r.feature}", value=r.mean, n=int(r.count),
                      ci_low=r.ci_low, ci_high=r.ci_high, P=np.nan, note="2.5-97.5 percentile range, not a confidence interval",
