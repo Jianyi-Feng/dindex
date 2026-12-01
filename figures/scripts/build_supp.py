@@ -398,7 +398,7 @@ def s4():
     tiers = [t for t in list('ABCDE') if t in set(a['tier'])]
     fig = G.figure(183, 78)
     gs = fig.add_gridspec(1, 3, left=0.075, right=0.985, top=0.855, bottom=0.165,
-                          wspace=0.30, width_ratios=[1.02, 0.80, 1.5])
+                          wspace=0.48, width_ratios=[1.02, 0.74, 1.5])
 
     ax = fig.add_subplot(gs[0])
     for u, ls, mk in (('genome', '-', 's'), ('gene', (0, (3, 1.5)), 'o')):
@@ -427,7 +427,7 @@ def s4():
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
     ax.set_xlabel("Cliff's delta (I - A)")
     ax.set_title('Order effect', loc='left', x=0.16)
-    ax.legend(loc='center left', bbox_to_anchor=(0.60, 0.30), fontsize=G.fs(4.2),
+    ax.legend(loc='center left', bbox_to_anchor=(0.56, 0.30), fontsize=G.fs(4.1),
               handletextpad=0.15, borderaxespad=0.0, frameon=False)
     _let(ax, 'b')
 
