@@ -349,7 +349,7 @@ def s5():
     pos.update({k: (1.0, 1 - (i + 0.5) / len(vir)) for i, k in enumerate(vir.id)})
     HOSTS = {'Mamiellophyceae', 'Prymnesiophyceae'}
     vc = lambda k: G.IMI if k == 'Imitervirales' else G.ALG if k == 'Algavirales' else MD
-    fig = G.figure(112, 112); ax = fig.add_axes([0.285, 0.085, 0.45, 0.84])
+    fig = G.figure(112, 116); ax = fig.add_axes([0.285, 0.135, 0.45, 0.815])
     for r in e.itertuples():
         (x1, y1), (x2, y2) = pos[r.source], pos[r.target]
         c = vc(r.target if pos.get(r.target, (0,))[0] == 1 else r.source)
@@ -369,7 +369,7 @@ def s5():
     ax.text(1, 1.02, 'Giant-virus orders', ha='center', va='bottom', fontsize=7, fontweight='bold')
     h = [Line2D([], [], color=LT, lw=0.3 + 0.38 * np.sqrt(w), label=f'{w} association' + ('s' if w > 1 else '')) for w in (1, 10, 41)] + \
         [Line2D([], [], ls='none', marker='o', color=MD, ms=np.sqrt(6 + 4.2 * np.sqrt(w)), label=f'Weighted degree {w}') for w in (10, 100)]
-    ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.01), ncol=2, fontsize=5.5, columnspacing=1.5)
+    ax.legend(handles=h, loc='upper center', bbox_to_anchor=(0.5, -0.035), ncol=2, fontsize=5.5, columnspacing=1.5)
     ax.set_xlim(-0.05, 1.05); ax.set_ylim(-0.01, 1.01); ax.axis('off')
     G.save(fig, str(OUT / 'SupplementaryFig5_association_network'))
 
