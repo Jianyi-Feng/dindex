@@ -22,7 +22,6 @@ authors:
   - family-names: Hou
     given-names: Shengwei
     affiliation: "Department of Ocean Science and Engineering, Southern University of Science and Technology, Shenzhen, China"
-    orcid: ""
   - family-names: Fuhrman
     given-names: Jed A.
     affiliation: "Department of Biological Sciences, University of Southern California, Los Angeles, CA, USA"
@@ -51,5 +50,5 @@ references:
         given-names: Shengwei
       - family-names: Fuhrman
         given-names: Jed A.
-    status: submitted
+    year: 2026
     journal: Nature

@@ -2,12 +2,12 @@
 no statistics or sentences inside panels (they are in the legends). Drawn from the deposited source data
 (processed_tables/figure_source_data). Run this script from anywhere:
 
-    python figures/build/build_main.py        # all main figures
-    python figures/build/build_main.py 2      # only Fig. 2
+    python figures/scripts/build_main.py        # all main figures
+    python figures/scripts/build_main.py 2      # only Fig. 2
 
 Paths resolve from the repository root; the data folder can be moved with DINDEX_INPUTS and the output folder
 with DINDEX_OUT. A few working files of the analysis are optional and each has an exact
-fallback to the deposited tables (see figures/build/README.md).
+fallback to the deposited tables (see figures/scripts/README.md).
 """
 import os, sys, json, itertools
 from pathlib import Path

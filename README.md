@@ -42,7 +42,7 @@ This repository contains (i) the `dindex` implementation used for that applicati
 The current release is **dindex 0.1.2** (released 24 November 2026), the reviewer release. It is a
 documentation-only update of 0.1.1: the projection model is now described as an ensemble of ridge
 regression and a random forest, the PolB catalogues are supplied as Supplementary Data 1 and 1b, and
-references to earlier drafts were removed. The built artefacts — wheel, source archive,
+references to earlier drafts were removed. The built artefacts (wheel, source archive and documentation) are attached to the GitHub release.
 
 This repository is the reproduction package promised by the manuscript's Code availability statement:
 
@@ -57,7 +57,7 @@ those analyses start from (`raw_tables/`), the deposited derived tables (`proces
 Supplementary Data 1–14, Supplementary Tables 1–20 and the per-figure source data) and the production figure
 code (`figures/scripts/`, main Figs. 1–5 and Extended Data Figs. 1–9). `docs/REPRODUCING_FIGURES.md` walks
 through the full chain raw table → analysis script → processed table → figure and states which archive
-provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of every tracked file.
+provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of every tracked file except itself (219 entries), so a download can be checked row by row.
 
 ---
 
@@ -74,7 +74,7 @@ provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of 
 | `analysis/` | Analysis scripts, including `Predict_D-index_noCO3.py` (the final seven-predictor framework; needs optional external inputs, see the file header): SPOT time series, heatwave inference, Tara calibration and validation, CMIP6 projections and dominance fronts, genome tables, pN/pS and the association network |
 | `processed_tables/` | **Analysis and figure output tables**: Supplementary Data 1–14 (including the curated gene list, Data 14), Supplementary Tables 1–20, figure source data for main Figs. 1–5 and Extended Data Figs. 1–9, model and statistics tables, genome microdiversity, phylogenies, gridded CMIP6 fields |
 | `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5, Extended Data Figs. 1–9 and Supplementary Figs. 1–5 (Supplementary Fig. 6 is an author-drawn asset); see `figures/README.md` |
-| `outputs/` | Written by the analysis and figure scripts (ignored by git) |
+| `outputs/` | Created at run time by the analysis and figure scripts (not tracked by git) |
 | `RUN.md`, `run_checks.sh` | How to verify and rerun the package on any machine |
 
 ## Install
@@ -191,17 +191,19 @@ Data availability statements, following the manuscript:
   UKESM1-0-LL) are public through the [ESGF archive](https://esgf-node.llnl.gov/)
 
 The observation tables needed to rerun the analyses ship with this repository (`raw_tables/` and
-`processed_tables/`), so no extra download is required to get started. Three gridded CMIP6
-arrays are required by the map and projection scripts: `cmip6_grid.npz` (175 MB),
-`cmip6_maps_2deg.npz` (0.4 MB) and `cmip6_aoa_2deg.npz`. They are too large to be tracked in
-the repository and are distributed as GitHub release assets; `RUN.md` lists which scripts
-need them.
+`processed_tables/`), so no extra download is required to get started. The map and projection scripts need six gridded CMIP6 files (`cmip6_grid.npz`,
+`cmip6_maps_2deg.npz`, `cmip6_aoa_2deg.npz` and the `archived__*` variants listed in
+`tools/paths.py`), which are too large to track here; they are in the figshare deposit under
+`07_CMIP6_gridded_fields/`. `RUN.md` says which scripts need them.
 
-Run the packaging and runnability check with:
+Run the static input check with:
 
 ```bat
 python tools\check_data_layout.py
 ```
+
+It only scans file names and never fails; the full four-step check (inputs, install, tests,
+example) is `bash run_checks.sh`.
 
 ## Tests
 
@@ -211,7 +213,7 @@ set PYTHONPATH=src && python -m pytest -q    # Python suite (Windows)
 Rscript tests/test_dindex.R             # R checks (needs Rscript)
 ```
 
-Both suites verify that the functions reproduce the published SPOT and Tara D values exactly.
+Both suites reproduce the published SPOT D values exactly; the Python suite additionally reproduces the Tara D values.
 
 ## Citation
 

@@ -1,12 +1,12 @@
-# inStrain pN/pS output for Extended Data Fig. 9
+# inStrain pN/pS output for Supplementary Fig. 4
 
 Tables and statistics for the pN/pS paragraph of Supplementary Note 6.2
 ("pN/pS analyses") — the SI caption needs *"the final pathway-level sample sizes,
 filtering thresholds and BH-adjusted P values from the archived inStrain-derived
 output"*. That is exactly what this package provides.
 
-Built by `D_index_analysis/build_instrain_pnps.js`
-(log: `D_index_analysis/out/instrain_pnps_log.txt`).
+Built by `(external path, not distributed)`
+(log: `(external path, not distributed)`).
 
 ---
 
@@ -16,7 +16,7 @@ Built by `D_index_analysis/build_instrain_pnps.js`
 |---|---|
 | `SPOT_GV_instrain_gene_info/<sample>_gene_info.tsv` (167 files) | inStrain per-gene output, one file per SPOT sample; 786,133 gene records in total |
 | `SPOT_GV_genes_pathway_for_Instrain.csv` (3,166 rows) | the curated gene list: `MAG, Order, Family, Protein_id, Gene, Pathway, Instrain_gene_id` |
-| `D_index_analysis/out/fig1_tables/SPOT_sample_Dindex.csv` (167 rows) | sample date, size fraction, season, heatwave phase, campaign |
+| `raw_tables/SPOT_sample_Dindex.csv` (167 rows) | sample date, size fraction, season, heatwave phase, campaign |
 
 Joins and checks (all `PASS`, see `inStrain_pNpS_QC.csv`):
 
@@ -43,7 +43,7 @@ merge paralogues. `inStrain_pNpS_gene_summary.csv` records
 
 ## 2. What `pNpS_variants` is, and what `dNdS_substitutions` is
 
-inStrain's `gene_info.tsv` carries two ratio columns and four count columns:
+inStrain's `gene_info.tsv` carries two ratio columns and six count columns:
 
 | column | meaning |
 |---|---|
@@ -64,7 +64,7 @@ pNpS_variants == dNdS_substitutions * (SNV_N * SNS_S) / (SNV_S * SNS_N)
 
 This identity was verified to machine precision on **every** row in which both ratios
 and all four counts are present (893 of 893 rows exact, worst relative error 0;
-`D_index_analysis/tools/probe_pnps_formula2.js`, log
+`(external path, not distributed)`, log
 `out/instrain_pnps_formula2_log.txt`). It confirms that `pNpS_variants` is built from the
 `SNV_*` counts and that `pN/P_S` therefore means *within-sample* polymorphism, not
 between-sample divergence.
@@ -118,7 +118,7 @@ any coverage.
 
 * **Unit of analysis = gene.** The single best-sampled gene occurs in 97 samples, so gene ×
   sample observations are heavily pseudoreplicated; testing them directly would inflate
-  *n* roughly a hundredfold. Each gene contributes one value: the median of its pN/pS
+  *n* roughly twelvefold. Each gene contributes one value: the median of its pN/pS
   across the samples in which it was observed.
 * **Pathway vs background**: Mann–Whitney *U* (tie-corrected, continuity-corrected normal
   approximation), two-sided, with Cliff's delta, a 2,000-replicate bootstrap CI on delta,
@@ -190,7 +190,7 @@ Imitervirales overall.
 > relaxed purifying selection or positive selection rather than constituting evidence for
 > adaptation. Restricting to genes with mean coverage ≥ 10× retains the same direction of
 > effect for both pathways but leaves 11 testable pathways and no BH-significant contrast
-> (Table X).
+> (Supplementary Table 14).
 
 Replace the *n*, pathway names and *P* values if a different tier is chosen — every variant
 is in `inStrain_pNpS_SI_caption_numbers.csv` and
@@ -198,7 +198,7 @@ is in `inStrain_pNpS_SI_caption_numbers.csv` and
 
 ## 6. Files
 
-All in `tables/instrain/` (mirrored in `D_index_analysis/out/instrain/`).
+All in `tables/instrain/` (mirrored in `(external path, not distributed)`).
 
 | file | rows | contents |
 |---|---|---|
@@ -211,7 +211,7 @@ All in `tables/instrain/` (mirrored in `D_index_analysis/out/instrain/`).
 | `inStrain_pNpS_order_tests.csv` | 85 | Imitervirales vs Algavirales per tier, at gene and genome unit, overall and within each pathway, with BH-*P* |
 | `inStrain_pNpS_threshold_sensitivity.csv` | 23 | the five tiers plus an 18-cell coverage × breadth ladder, each with counts and medians |
 | `inStrain_pNpS_thresholds_and_provenance.csv` | 12 | every threshold, where it comes from, and the evidence that it was applied |
-| `inStrain_pNpS_SI_caption_numbers.csv` | 57 | ready-to-quote numbers for the Extended Data Fig. 9 caption |
+| `inStrain_pNpS_SI_caption_numbers.csv` | 57 | ready-to-quote numbers for the Supplementary Fig. 4 caption |
 | `inStrain_pNpS_QC.csv` | 25 | the checks listed in §1, including the three exact identities |
 
 ## 7. Caveats a reviewer may raise
@@ -238,20 +238,20 @@ All in `tables/instrain/` (mirrored in `D_index_analysis/out/instrain/`).
 ## 8. Reproducing
 
 ```powershell
-# main build (writes tables/instrain/ and D_index_analysis/out/instrain/)
-node .\D_index_analysis\build_instrain_pnps.js
+# main build (writes tables/instrain/ and (external path, not distributed))
+node (external build script, not distributed)
 
 # derivation checks for the two ratio columns
-node .\D_index_analysis\tools\probe_pnps_formula2.js
+node (external build script, not distributed)
 
 # column / join profiling
-node .\D_index_analysis\tools\profile_instrain.js
-node .\D_index_analysis\tools\profile_instrain_tiers.js
+node (external build script, not distributed)
+node (external build script, not distributed)
 
 # inspect the finished tables (caption | tiers | tests | order | pathways)
-node .\D_index_analysis\tools\show_instrain_tables.js caption
+node (external build script, not distributed) caption
 ```
 
 `tools/docx2txt.js` was added to read the SI docx (Supplementary Note 6.2 supplies the
 requirement quoted at the top of this file); the extracted text is
-`D_index_analysis/out/SI.txt`.
+`(external path, not distributed)`.

@@ -4,17 +4,14 @@ Code for the analyses reported in *Recurrent warming-associated shifts in marine
 Scripts are grouped by the part of the paper they produce and are listed in the
 order they were run.
 
-Every script resolves its input and output paths relative to its own location:
+Every script resolves its input and output paths relative to its own location, e.g.
+`HERE = Path(__file__).resolve().parent; PKG = HERE.parent` (top-level scripts), and reads
+`PKG/"raw_tables"` or `PKG/"processed_tables"`. Scripts under `inherited/` add one `.parent`.
+Outputs are written next to the script or under `outputs/`, as noted per script.
 
-```python
-PKG = Path(__file__).resolve().parent.parent     # repository root
-RAW = PKG / "raw_tables"                         # raw input tables
-PROC = PKG / "processed_tables"                  # analysis and figure outputs
-```
-
-The tables these scripts read and write are part of this repository, so nothing has to be downloaded
-first. `RUN.md` lists which scripts additionally need the two large gridded CMIP6 fields or external
-raw model output.
+The tables these scripts read and write are part of this repository. A few scripts additionally
+need the gridded CMIP6 arrays (figshare) or the raw model output that is not distributed; `RUN.md`
+marks those rows.
 
 ## Index derivation and the SPOT time series
 
@@ -79,5 +76,5 @@ Manuscript text and the Word-file builders are not part of this repository.
 ## Randomness
 
 Random seeds are set inside each script (`random_state=1` for forests, `seed=42` for the inner
-randomised search, `seed=0` for bootstraps). Software and database versions and the critical
+randomised search, script RNG seeds `20260916`/`20260922`/`29` and `20261123` for the Fig. 2 null simulation). Software and database versions and the critical
 parameters are listed in Supplementary Table 11 of the manuscript.

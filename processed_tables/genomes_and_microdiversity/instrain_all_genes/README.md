@@ -1,14 +1,14 @@
 # inStrain pN/pS for **all genes** of the 266 GVMAGs
 
-Companion to `D_index_analysis/INSTRAIN_PNPS_README.md` (which covers only the ~3,166
+Companion to `instrain_focus_on_special_pathway/README.md` (which covers only the ~3,166
 curated pathway proteins). Same pN/pS definition, same three threshold layers, same
 statistics — but the analysis universe is now **every gene of the 266 MAGs** listed in
 `SPOT_NCLDV_tax.csv`, annotated with the KEGG KO and Pfam tables, so the results no longer
 depend on the hand-curated pathway list.
 
-Built by `D_index_analysis/build_instrain_allgenes.js`
-(log: `D_index_analysis/out/allgenes_build_log.txt`).
-All tables in `tables/instrain_all_genes/` (mirrored in `D_index_analysis/out/instrain_all_genes/`).
+Built by `(external path, not distributed)`
+(log: `(external path, not distributed)`).
+All tables in `tables/instrain_all_genes/` (mirrored in `(external path, not distributed)`).
 
 ---
 
@@ -32,7 +32,7 @@ All tables in `tables/instrain_all_genes/` (mirrored in `D_index_analysis/out/in
 | `SPOT_GV_bins_KO_annotation_final.csv` | KEGG KO + BRITE hierarchy, 80,146 rows / 30,056 genes |
 | `SPOT_GV_bin_pfam_annotation_final.csv` | Pfam, 34,140 rows / 34,140 genes / 1,524 families |
 | `SPOT_GV_genes_pathway_for_Instrain.csv` | flags which genes the curated build already covers |
-| `D_index_analysis/out/fig1_tables/SPOT_sample_Dindex.csv` | sample date, size fraction, season, phase |
+| `(external path, not distributed)` | sample date, size fraction, season, phase |
 
 **Gene → MAG.** Every gene id is `<MAG>_contig_<n>_<k>` and `scaffold` is
 `<MAG>_contig_<n>`, so the MAG is the scaffold with `_contig_<n>` stripped. Result:
@@ -95,7 +95,7 @@ same gene name are separate units.
   This matters because annotation status is itself strongly associated with pN/pS (§5.3), so
   the second background separates "this pathway behaves differently" from "this gene is
   annotated and annotated genes differ".
-* The rank index for every test is built once per tier (and per background), so the ~5,600
+* The rank index for every test is built once per tier (and per background), so the 6,574
   group tests are exact and fast rather than bootstrapped.
 
 ## 5. Results
@@ -191,7 +191,7 @@ orders; a formal test needs a paired, gene-matched design and has not been run h
 
 ## 6. Files
 
-All in `tables/instrain_all_genes/` (mirrored in `D_index_analysis/out/instrain_all_genes/`).
+All in `tables/instrain_all_genes/` (mirrored in `(external path, not distributed)`).
 
 | file | rows | contents |
 |---|---|---|
@@ -241,12 +241,12 @@ All in `tables/instrain_all_genes/` (mirrored in `D_index_analysis/out/instrain_
 ## 8. Reproducing
 
 ```powershell
-# main build (writes tables/instrain_all_genes/ and D_index_analysis/out/instrain_all_genes/)
-node --max-old-space-size=8192 .\D_index_analysis\build_instrain_allgenes.js
+# main build (writes tables/instrain_all_genes/ and (external path, not distributed))
+node --max-old-space-size=8192 (external build script, not distributed)
 
 # scope profiling (taxonomy resolution, gene/annotation coverage)
-node .\D_index_analysis\tools\profile_allgenes.js
+node (external build script, not distributed)
 
 # inspect the finished tables (groups | order | tax | phase | tiers)
-node .\D_index_analysis\tools\show_allgenes_tables.js groups
+node (external build script, not distributed) groups
 ```

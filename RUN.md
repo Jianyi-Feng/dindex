@@ -10,7 +10,7 @@ self-check.
 python tools\check_data_layout.py
 ```
 
-It performs four steps:
+`bash run_checks.sh` performs four steps:
 
 1. checks (and if needed installs) the Python dependencies listed in `requirements.txt`;
 2. **static check**: every input table referenced by the scripts in `analysis/` and `figures/`
@@ -30,10 +30,10 @@ Any failing step prints its reason, and a summary is given at the end.
 | `analysis/pre2014_pair_derivation.py`, `pnps_and_network.py`, `assemble_supplementary_data.py` | yes | inputs = `raw_tables/` + `processed_tables/` |
 | `analysis/cmip6_extract.py` | needs external input | raw CMIP6 model output (not distributed; see file header) |
 | `analysis/cmip6_analyses.py`, `cmip6_gridded_analyses.py`, `cmip6_aoa_fronts.py`, `climate_velocity_comparison.py` | needs the `*.npz` grids | grids are too large and live in the data deposit (see README) |
-| `figures/scripts/*.py` | partly needs the grids | figures that need an `.npz` skip that panel and say so in the log |
+| `figures/scripts/*.py` | partly needs the grids | Supplementary Fig. 3 needs `processed_tables/figure_source_data/SupplementaryFig3_model_maps.npz` (an external input, not tracked); the other figure scripts need no `.npz`. |
 | `figures/scripts/build_main.py`, `figures/scripts/build_ed.py` | yes | production scripts for main Figs. 1–5 and Extended Data Figs. 1–9; inputs = `processed_tables/figure_source_data/` + `processed_tables/supplementary_data/` + `raw_tables/SPOT_sample_Dindex.csv`. Optional optional external inputs have deposited fallbacks, see `figures/scripts/README.md` |
 
-`tools/check_data_layout.py` also lists the repository-external inputs together with the scripts that
+`tools/check_data_layout.py` also lists the repository-external inputs together with the scripts that reference them together with the scripts that
 reference them (the three `.npz` CMIP6 grids, the optional external inputs of
 `analysis/Predict_D-index_noCO3.py`, and the optional figure-script inputs).
 
@@ -58,4 +58,4 @@ and `DINDEX_POLB_CTI` (see `figures/scripts/README.md`).
 
 Python >= 3.9, plus R (only for `R/dindex.R` and `tests/test_dindex.R`). The map panels need
 `cartopy`; the network figure needs `networkx`. Random seeds are fixed inside the scripts
-(random forest `random_state=1`, inner random search `seed=42`, bootstrap `seed=0`).
+(random forest `random_state=1`, inner random search `seed=42`, script RNG seeds `20260916`/`20260922`/`29`, and `20261123` for the Fig. 2 null simulation).

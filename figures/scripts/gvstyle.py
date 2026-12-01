@@ -13,7 +13,7 @@ import matplotlib as mpl, matplotlib.pyplot as plt
 from matplotlib import font_manager as fm
 import glob, os
 # Arial is resolved from the usual Linux/macOS/Windows font directories. Without Arial the style falls
-# back to DejaVu Sans and figures/build/qa_figures.py will report a non-Arial font.
+# back to DejaVu Sans and figures/scripts/qa_figures.py will report a non-Arial font.
 for _d in ('/usr/share/fonts/truetype/msttcorefonts', '/usr/local/share/fonts', '/Library/Fonts',
            os.path.expanduser('~/.fonts'), os.path.expanduser('~/.local/share/fonts'), 'C:/Windows/Fonts'):
     for _f in glob.glob(os.path.join(_d, '[Aa]rial*.ttf')):

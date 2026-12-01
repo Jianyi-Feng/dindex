@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Redraw Supplementary Figs 1-5 from files deposited in this repository.
 
-Every path below is repository-relative (root = two levels above this file), so a fresh
+Every path below is repository-relative (root = three levels above this file), so a fresh
 clone reproduces the figures without any author-side directory.  Output goes to
 ``outputs/supplementary/`` unless DINDEX_OUT is set.
 

@@ -124,7 +124,7 @@ following path/initialisation edits were made so that the scripts run from the r
 ## Verification status in the package
 
 `build_main.py`, `build_ed.py`, `gvstyle.py` and `qa_figures.py` compile with the repository's packaging
-interpreter, and the three fallback paths (sheet aliases, niche-axis coefficients, between-year sensitivity
+interpreter, and the four fallback paths (sheet aliases, niche-axis coefficients, between-year sensitivity
 grid + pre-event s.d., permutation replicates) were checked numerically against the deposited tables. A full
 re-render of all fourteen figures needs `cartopy` and the Arial font on the render host and is the
 responsibility of the person reproducing the figures; the deposited PDFs are part of the submission and are

@@ -16,10 +16,11 @@ repository: processed_tables/                deposited outputs (authoritative)
         ├── model_and_statistics/            model fits, robustness and audit tables
         ├── genomes_and_microdiversity/      genome, marker-recovery and inStrain tables
         ├── phylogenies/                     tree files and alignment metadata
-        └── cmip6_gridded_fields/            2° CMIP6 gridded fields (three .npz arrays)
+        └── cmip6_gridded_fields/            2° CMIP6 gridded-field CSV summaries; the large .npz arrays are downloaded separately
         │  figures/scripts/*.py                  production figure scripts (main Figs. 1–5, Extended Data Figs. 1–9)
         ▼
-outputs/figures/  (PDF + PNG figures, regenerated per-figure source data; git-ignored)
+outputs/figures/  (main and Extended Data PDF + PNG; git-ignored)
+outputs/supplementary/  (Supplementary Figs. 1-5)
 ```
 
 Nothing in this chain needs to be downloaded to inspect the tables or the figure code: the repository ships
@@ -49,7 +50,7 @@ The main reads are:
 
 | Raw table | Read by |
 |---|---|
-| `SPOT_sample_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/inherited/dindex_analyses_extra.py`, `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py`, `analysis/assemble_supplementary_data.py`, `figures/scripts/build_main.py`, `figures/scripts/build_main.py` (Fig. 2) |
+| `SPOT_sample_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/inherited/dindex_analyses_extra.py`, `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py`, `analysis/assemble_supplementary_data.py`, `figures/scripts/build_main.py` (Fig. 2) |
 | `SPOT_PolB_order_relative_abundance_long.csv` | `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py` |
 | `SPOT_heatwave_Dindex_stats.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/assemble_supplementary_data.py`, `figures/scripts/build_main.py` |
 | `SPOT_seasonal_Dindex_stats.csv` | seasonal baselines and event tests |
@@ -57,7 +58,7 @@ The main reads are:
 | `CMIP6_Dindex_latitude_year.csv` | `analysis/cmip6_gridded_analyses.py`, `analysis/inherited/dindex_analyses.py`, `figures/scripts/build_main.py`, `figures/scripts/build_ed.py` |
 | `Dindex_front_trajectory.csv`, `Dindex_front_regression.csv` | `analysis/cmip6_gridded_analyses.py`, `figures/scripts/build_main.py` |
 | `Dindex_model_validation.csv`, `Dindex_permutation_importance.csv` | model-validation and permutation-importance tables/panels (`analysis/inherited/dindex_analyses.py`, `figures/scripts/build_main.py`) |
-| `SPOT_18S_GV_network_nodes.csv`, `SPOT_18S_GV_network_edges.csv` | `analysis/pnps_and_network.py`, `analysis/pnps_and_network.py` |
+| `SPOT_18S_GV_network_nodes.csv`, `SPOT_18S_GV_network_edges.csv` | `analysis/pnps_and_network.py` |
 | `SPOT_GV_and_ref_rhodopsin_metadata.xlsx` | `analysis/historical_new_data_analyses.py` (rhodopsin metadata table) |
 
 Every analysis script resolves its paths from its own location (`PKG = Path(__file__).resolve().parent.parent`;
@@ -75,7 +76,7 @@ The deposited `processed_tables/` are the authoritative outputs; the scripts tha
 | `processed_tables/figure_source_data/` (one workbook per figure) | the figure scripts (`figures/scripts/build_main.py`, `figures/scripts/build_ed.py`) write the per-panel tables they draw as `.pkl` files into `outputs/figures/`; the deposited workbooks are the authoritative copies of those tables |
 | `processed_tables/model_and_statistics/` | `analysis/inherited/dindex_analyses.py`, `analysis/tara_benchmarks.py`, `analysis/lobo_predictions.py`, `analysis/nested_cv_without_pigment.py`, the CMIP6 scripts and the audit scripts (`carbonate_sensitivity.py`, `tara_carbonate_table_audit.py`, `cmip6_units_check.py`) |
 | `processed_tables/genomes_and_microdiversity/` | `analysis/genome_and_validation_tables.py`, `analysis/pnps_and_network.py` and the inStrain-derived genome tables (from the MAGs in the figshare deposit) |
-| `processed_tables/phylogenies/` | tree files and metadata imported from the phylogenetic analysis of the NCLDV/Mirusviricota MAGs (raster trees are shown in Supplementary Figs. 1–2) |
+| `processed_tables/phylogenies/` | tree files and metadata imported from the phylogenetic analysis of the NCLDV/Mirusviricota MAGs (trees are redrawn from the deposited Newick files by `figures/scripts/build_supp.py`) |
 | `processed_tables/cmip6_gridded_fields/` | `analysis/cmip6_extract.py` (regridding), `analysis/projection_rerun.py` → `analysis/cmip6_analyses.py` (historical + SSP5-8.5 application of the calibrated model) |
 
 ## Figure generation (main Figs. 1–5, Extended Data Figs. 1–9)
@@ -117,18 +118,18 @@ PDFs, and the Arial requirement.
 - Arial must be installed on the render host (see `figures/README.md`); it is a licensed font and is not
   shipped in this repository.
 - Seeds are fixed inside the scripts: `random_state=1` for the random forests, `seed=42` for the inner
-  randomised search, `seed=0` for the bootstraps, `20261123` for the Fig. 2 null simulation.
+  randomised search, script RNG seeds `20260916`/`20260922`/`29` and `20261123` for the Fig. 2 null simulation (`seed=0` is only the packaged-API default), `20261123` for the Fig. 2 null simulation.
 - Software and database versions are listed in Supplementary Table 11.
 
 ## Checks
 
 ```bat
-python tools\check_data_layout.py     :: every table referenced by analysis/ and figures/ is present
+python tools\check_data_layout.py     :: lists the tables and inputs referenced by analysis/ and figures/ (static check; never fails)
 set PYTHONPATH=src && python -m pytest -q
 Rscript tests/test_dindex.R
 ```
 
-`tools/check_data_layout.py` resolves the legacy working-tree paths through `tools/paths.py` and is the fastest
+`tools/check_data_layout.py` collects file names from `raw_tables/` and `processed_tables/` and scans the `analysis/` and `figures/` scripts for them; it does not resolve paths and is the fastest
 way to tell whether a copied tree is complete. `MANIFEST_sha256.csv` at the repository root records the size and
 SHA-256 of every tracked file, so a download can be checked row by row; `MANIFEST_sha256.csv` does the same
 for the reviewer release archive.

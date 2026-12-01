@@ -1,12 +1,12 @@
 """Extended Data Figs 1-9 of the manuscript in the shared house style (see build_main.py). Drawn from the
 deposited source data (processed_tables/figure_source_data). Run this script from anywhere:
 
-    python figures/build/build_ed.py          # all Extended Data figures
-    python figures/build/build_ed.py 7        # only Extended Data Fig. 7
+    python figures/scripts/build_ed.py          # all Extended Data figures
+    python figures/scripts/build_ed.py 7        # only Extended Data Fig. 7
 
 Paths resolve from the repository root; the data folder can be moved with DINDEX_INPUTS and the output folder
 with DINDEX_OUT. A few working files of the analysis are optional and each has an exact
-fallback to the deposited tables (see figures/build/README.md).
+fallback to the deposited tables (see figures/scripts/README.md).
 """
 import os, sys, json
 import numpy as np, pandas as pd, matplotlib.pyplot as plt, matplotlib as mpl

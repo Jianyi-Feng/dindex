@@ -41,7 +41,7 @@ Everything the scripts write goes under :data:`OUT` (default ``<repo>/outputs``,
 git-ignored).  Set the environment variable ``DINDEX_OUT`` to redirect the
 outputs, e.g. for a clean-room run::
 
-    set DINDEX_OUT=D:\...\e2e_run\out
+    set DINDEX_OUT=D:/.../e2e_run/out
 
 The ``*.npz`` gridded CMIP6 arrays are **not** part of the git repository
 (they exceed the GitHub size limit); download them from the figshare deposit

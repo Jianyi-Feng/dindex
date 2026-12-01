@@ -1,5 +1,5 @@
 """Objective checks for every figure PDF in a folder: width, height, text size range, panel-label size, fonts.
-usage: python figures/build/qa_figures.py [FOLDER]
+usage: python figures/scripts/qa_figures.py [FOLDER]
   FOLDER defaults to <repo>/outputs/figures (the output of build_main.py and build_ed.py).
   Nature production spec: 89 or 183 mm wide, <= 170 mm tall, text 5-7 pt, panel labels 8 pt bold, Arial."""
 import sys, glob, os

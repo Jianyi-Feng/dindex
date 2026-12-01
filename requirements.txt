@@ -15,8 +15,8 @@ cartopy>=0.22          # map panels in figures/scripts/build_main.py and build_e
 shapely>=2.0           # cartopy geometry backend
 pyproj>=3.5            # projections for the map panels
 pyshp>=2.3             # coastline shapefiles
-Pillow>=10.0           # raster panels in figures/scripts/build_main.py
-networkx>=2.8          # association network in analysis/pnps_and_network.py
+Pillow>=10.0           # needed by matplotlib (raster output); checked by figures/scripts/check_render_env.py
+networkx>=2.8          # used only by analysis/historical_new_data_analyses.py
 openpyxl>=3.1          # Supplementary Table workbooks
 biopython>=1.81        # tree parsing for Supplementary Figs. 1-2
 
