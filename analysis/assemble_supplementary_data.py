@@ -230,13 +230,13 @@ d10 = pd.DataFrame(rows)
 d10 = d10.drop(columns=[c for c in ("source_file", "source_script") if c in d10.columns])
 # Wording and display precision of the deposited Data 10.  Nothing below changes a statistic:
 # it reproduces how the deposited table names and renders the values computed above.
-#  * Labels are written exactly as computed: the deposit carries no version tags.
+#  * Labels are written exactly as computed.
 #    pnps_order_tests.csv has that token blanked to a bare "/", so the deposited wording is
 #    restored here rather than by editing the source table.
 #  * Numbers are rendered the way the deposited table renders them: "General" notation in an
 #    11-character field (as many decimals as fit, trailing zeros dropped), scientific with two
 #    decimals below 1e-4.  Every displayed value is the computed value at that precision.
-# statistic labels are kept as computed (no version tags in the deposit)
+# statistic labels are kept as computed
 d10["note"] = d10["note"].fillna("").str.replace("used in /", "gene-weighted sensitivity", regex=False).str.replace("archived archived", "archived", regex=False)
 for _col in ("value", "ci_low", "ci_high", "P"):
     d10[_col] = [display_number(v) for v in d10[_col]]

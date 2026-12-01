@@ -34,5 +34,5 @@ Use this list when publishing a D-index for any taxon pair, so that values can b
 
 ## Reproducibility
 
-- [ ] **Software version** of `dindex`, or the exact formula and code.
+- [ ] The code used for the `dindex` calculations (this repository), or the exact formula.
 - [ ] **Sample-level output.** A table with `plus`, `minus`, `total`, `D`, `share`, `qc` and any intervals.

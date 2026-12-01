@@ -11,4 +11,4 @@ Replace the bracketed items.
 > flagged. Per-sample 95% intervals were obtained from a Beta(P + ½, M + ½) distribution for p = P/(P + M) [or: by
 > bootstrapping features within each group, 2,000 replicates, as a descriptive feature-composition sensitivity analysis]. The sensitivity of D to [driver] was estimated by linear
 > regression [with covariates] and [cluster-robust/Newey–West] errors, and the value of [driver] at which D = 0 was estimated
-> with a [station-level] bootstrap. Calculations used dindex v[version] (ref.).
+> with a [station-level] bootstrap. Calculations used the `dindex` code archived with this study.
