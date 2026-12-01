@@ -38,7 +38,7 @@ original reads/models, or to run the map and projection scripts that read the th
 | ENA | `PRJEB1787`, `PRJEB1788`, `PRJEB9740` | Tara Oceans metagenomes | Tara calibration and validation |
 | Zenodo | [10.5281/zenodo.3768510](https://doi.org/10.5281/zenodo.3768510) | Tara Oceans 18S V9 OTU table | 18S host series (Extended Data Fig. 6, Supplementary Data 13/13b) |
 | ESGF | [esgf-node.llnl.gov](https://esgf-node.llnl.gov/) | CMIP6 model output for CESM2-WACCM, IPSL-CM6A-LR, NorESM2-MM, UKESM1-0-LL (historical + SSP5-8.5) | projection and dominance-front analyses (Extended Data Figs. 7–8, Supplementary Data 9/9b) |
-| GitHub release assets | see `README.md` "Data" | `cmip6_grid.npz`, `cmip6_maps_2deg.npz`, `cmip6_aoa_2deg.npz` (too large for git) | `analysis/cmip6_*.py`, map panels of the figure scripts |
+| figshare deposit, `07_CMIP6_gridded_fields/` | see `README.md` "Data" | `cmip6_grid.npz`, `cmip6_maps_2deg.npz`, `cmip6_aoa_2deg.npz` and the `archived__*` variants (too large for git) | `analysis/cmip6_*.py`, map panels of the figure scripts |
 
 The three `.npz` arrays are also available in the figshare deposit under `07_CMIP6_gridded_fields/`; put them
 in `processed_tables/cmip6_gridded_fields/` and `tools/check_data_layout.py` will confirm the layout.
@@ -118,7 +118,7 @@ PDFs, and the Arial requirement.
 - Arial must be installed on the render host (see `figures/README.md`); it is a licensed font and is not
   shipped in this repository.
 - Seeds are fixed inside the scripts: `random_state=1` for the random forests, `seed=42` for the inner
-  randomised search, script RNG seeds `20260916`/`20260922`/`29` and `20261123` for the Fig. 2 null simulation (`seed=0` is only the packaged-API default), `20261123` for the Fig. 2 null simulation.
+  randomised search, script RNG seeds `20260916`/`20260922`/`29` and `20261123` for the Fig. 2 null simulation (`seed=0` is only the packaged-API default).
 - Software and database versions are listed in Supplementary Table 11.
 
 ## Checks
