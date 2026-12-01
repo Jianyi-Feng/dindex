@@ -17,7 +17,7 @@ repository: processed_tables/                deposited outputs (authoritative)
         ├── genomes_and_microdiversity/      genome, marker-recovery and inStrain tables
         ├── phylogenies/                     tree files and alignment metadata
         └── cmip6_gridded_fields/            2° CMIP6 gridded fields (three .npz arrays)
-        │  figures/build/*.py                  production figure scripts (main Figs. 1–5, Extended Data Figs. 1–9)
+        │  figures/scripts/*.py                  production figure scripts (main Figs. 1–5, Extended Data Figs. 1–9)
         ▼
 outputs/figures/  (PDF + PNG figures, regenerated per-figure source data; git-ignored)
 ```
@@ -49,15 +49,15 @@ The main reads are:
 
 | Raw table | Read by |
 |---|---|
-| `SPOT_sample_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/inherited/dindex_analyses_extra.py`, `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py`, `analysis/assemble_supplementary_data.py`, `figures/make_figures.py`, `figures/build/build_main.py` (Fig. 2) |
+| `SPOT_sample_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/inherited/dindex_analyses_extra.py`, `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py`, `analysis/assemble_supplementary_data.py`, `figures/scripts/build_main.py`, `figures/scripts/build_main.py` (Fig. 2) |
 | `SPOT_PolB_order_relative_abundance_long.csv` | `analysis/historical_new_data_analyses.py`, `analysis/pre2014_pair_derivation.py` |
-| `SPOT_heatwave_Dindex_stats.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/assemble_supplementary_data.py`, `figures/make_figures.py` |
+| `SPOT_heatwave_Dindex_stats.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/assemble_supplementary_data.py`, `figures/scripts/build_main.py` |
 | `SPOT_seasonal_Dindex_stats.csv` | seasonal baselines and event tests |
-| `Tara_observed_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/tara_benchmarks.py`, `analysis/lobo_predictions.py`, `analysis/nested_cv_without_pigment.py`, `analysis/cmip6_gridded_analyses.py`, `analysis/cmip6_units_check.py`, `analysis/carbonate_sensitivity.py`, `analysis/tara_carbonate_table_audit.py`, `figures/make_figures.py` |
-| `CMIP6_Dindex_latitude_year.csv` | `analysis/cmip6_gridded_analyses.py`, `analysis/inherited/dindex_analyses.py`, `figures/make_figures.py`, `figures/make_extended_data_fig4.py` |
-| `Dindex_front_trajectory.csv`, `Dindex_front_regression.csv` | `analysis/cmip6_gridded_analyses.py`, `figures/make_figures.py` |
-| `Dindex_model_validation.csv`, `Dindex_permutation_importance.csv` | model-validation and permutation-importance tables/panels (`analysis/inherited/dindex_analyses.py`, `figures/make_figures.py`) |
-| `SPOT_18S_GV_network_nodes.csv`, `SPOT_18S_GV_network_edges.csv` | `analysis/pnps_and_network.py`, `figures/make_supplementary_figs4_5_pnps_network.py` |
+| `Tara_observed_Dindex.csv` | `analysis/inherited/dindex_analyses.py`, `analysis/tara_benchmarks.py`, `analysis/lobo_predictions.py`, `analysis/nested_cv_without_pigment.py`, `analysis/cmip6_gridded_analyses.py`, `analysis/cmip6_units_check.py`, `analysis/carbonate_sensitivity.py`, `analysis/tara_carbonate_table_audit.py`, `figures/scripts/build_main.py` |
+| `CMIP6_Dindex_latitude_year.csv` | `analysis/cmip6_gridded_analyses.py`, `analysis/inherited/dindex_analyses.py`, `figures/scripts/build_main.py`, `figures/scripts/build_ed.py` |
+| `Dindex_front_trajectory.csv`, `Dindex_front_regression.csv` | `analysis/cmip6_gridded_analyses.py`, `figures/scripts/build_main.py` |
+| `Dindex_model_validation.csv`, `Dindex_permutation_importance.csv` | model-validation and permutation-importance tables/panels (`analysis/inherited/dindex_analyses.py`, `figures/scripts/build_main.py`) |
+| `SPOT_18S_GV_network_nodes.csv`, `SPOT_18S_GV_network_edges.csv` | `analysis/pnps_and_network.py`, `analysis/pnps_and_network.py` |
 | `SPOT_GV_and_ref_rhodopsin_metadata.xlsx` | `analysis/historical_new_data_analyses.py` (rhodopsin metadata table) |
 
 Every analysis script resolves its paths from its own location (`PKG = Path(__file__).resolve().parent.parent`;
@@ -72,7 +72,7 @@ The deposited `processed_tables/` are the authoritative outputs; the scripts tha
 |---|---|
 | `processed_tables/supplementary_data/` (Supplementary Data 1–14) | `analysis/assemble_supplementary_data.py` plus the analysis scripts that create the underlying tables (`tara_benchmarks.py`, `lobo_predictions.py`, `cmip6_analyses.py`, `genome_and_validation_tables.py`, the host-series and microdiversity outputs). Supplementary Data 14 (curated gene/pathway list) is a curated input table, not a computed output |
 | `processed_tables/supplementary_tables/` (Supplementary Tables 1–20) | produced by the analysis scripts listed in `analysis/README.md`; the gene/pathway glossary is built by `analysis/cmip6_fronts_table.py`, the association network and pN/pS tables by `analysis/pnps_and_network.py`, and the genome/model-validation tables by `analysis/genome_and_validation_tables.py` |
-| `processed_tables/figure_source_data/` (one workbook per figure) | the figure scripts (`figures/build/build_main.py`, `figures/build/build_ed.py`) write the per-panel tables they draw as `.pkl` files into `outputs/figures/`; the deposited workbooks are the authoritative copies of those tables |
+| `processed_tables/figure_source_data/` (one workbook per figure) | the figure scripts (`figures/scripts/build_main.py`, `figures/scripts/build_ed.py`) write the per-panel tables they draw as `.pkl` files into `outputs/figures/`; the deposited workbooks are the authoritative copies of those tables |
 | `processed_tables/model_and_statistics/` | `analysis/inherited/dindex_analyses.py`, `analysis/tara_benchmarks.py`, `analysis/lobo_predictions.py`, `analysis/nested_cv_without_pigment.py`, the CMIP6 scripts and the audit scripts (`carbonate_sensitivity.py`, `tara_carbonate_table_audit.py`, `cmip6_units_check.py`) |
 | `processed_tables/genomes_and_microdiversity/` | `analysis/genome_and_validation_tables.py`, `analysis/pnps_and_network.py` and the inStrain-derived genome tables (from the MAGs in the figshare deposit) |
 | `processed_tables/phylogenies/` | tree files and metadata imported from the phylogenetic analysis of the NCLDV/Mirusviricota MAGs (raster trees are shown in Supplementary Figs. 1–2) |
@@ -80,16 +80,16 @@ The deposited `processed_tables/` are the authoritative outputs; the scripts tha
 
 ## Figure generation (main Figs. 1–5, Extended Data Figs. 1–9)
 
-The submitted figures are built by the scripts in `figures/build/`:
+The submitted figures are built by the scripts in `figures/scripts/`:
 
 ```bash
-python figures/build/build_main.py     # main Figs. 1–5  -> outputs/figures/*.pdf, *.png
-python figures/build/build_ed.py       # Extended Data Figs. 1–9
-python figures/build/qa_figures.py     # Nature-spec check of the PDFs
+python figures/scripts/build_main.py     # main Figs. 1–5  -> outputs/figures/*.pdf, *.png
+python figures/scripts/build_ed.py       # Extended Data Figs. 1–9
+python figures/scripts/qa_figures.py     # Nature-spec check of the PDFs
 ```
 
 The per-figure mapping from drawing function to source-data workbook, and the optional external inputs with
-their exact deposited fallbacks, are listed in `figures/build/README.md`. In short:
+their exact deposited fallbacks, are listed in `figures/scripts/README.md`. In short:
 
 | Figure | Drawing code | Source-data workbook |
 |---|---|---|
@@ -100,9 +100,6 @@ their exact deposited fallbacks, are listed in `figures/build/README.md`. In sho
 | Fig. 5 | `build_main.py:fig5()` | `figure_source_data/Fig5_interpret_source_data.xlsx` + `supplementary_data/Supplementary_Data_7_*` |
 | Extended Data Figs. 1–9 | `build_ed.py:ed1()` … `ed9()` | `figure_source_data/ExtendedDataFig1…9_*_source_data.xlsx` |
 
-The earlier scripts in `figures/` (`make_figures.py`, `make_extended_data_fig4.py`,
-`make_supplementary_fig3_components.py`, `make_supplementary_figs4_5_pnps_network.py`,
-`build_supplementary_figures.py`) render the same panels through the `dindex` package API and assemble the
 Supplementary Figures and their per-figure source data. `figures/README.md` documents their render order, the
 matplotlib version used for the published PDFs, and the Arial requirement.
 
@@ -130,5 +127,5 @@ Rscript tests/test_dindex.R
 
 `tools/check_data_layout.py` resolves the legacy working-tree paths through `tools/paths.py` and is the fastest
 way to tell whether a copied tree is complete. `MANIFEST_sha256.csv` at the repository root records the size and
-SHA-256 of every tracked file, so a download can be checked row by row; `release/SHA256SUMS.txt` does the same
+SHA-256 of every tracked file, so a download can be checked row by row; `MANIFEST_sha256.csv` does the same
 for the reviewer release archive.

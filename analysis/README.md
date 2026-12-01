@@ -71,9 +71,9 @@ the calendar-year bootstrap and the same-month comparisons are produced by
 `figures/make_supplementary_fig3_components.py` and `figures/build_supplementary_figures.py`
 regenerate the published panels and their per-figure source data into `outputs/`.
 
-`figures/build/` holds the Production scripts used for the submitted figures:
+`figures/scripts/` holds the Production scripts used for the submitted figures:
 `build_main.py` (main Figs. 1–5), `build_ed.py` (Extended Data Figs. 1–9), `gvstyle.py` (house style)
-and `qa_figures.py` (Nature-spec PDF check). `figures/build/README.md` maps every figure to its
+and `qa_figures.py` (Nature-spec PDF check). `figures/scripts/README.md` maps every figure to its
 source-data sheets and lists the optional external inputs and their deposited fallbacks.
 
 Pre-submission consistency checks were run in the submission tree; they are not part of

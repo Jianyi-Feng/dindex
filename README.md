@@ -43,7 +43,6 @@ The current release is **dindex 0.1.2** (released 24 November 2026), the reviewe
 documentation-only update of 0.1.1: the projection model is now described as an ensemble of ridge
 regression and a random forest, the PolB catalogues are supplied as Supplementary Data 1 and 1b, and
 references to earlier drafts were removed. The built artefacts — wheel, source archive,
-`SHA256SUMS.txt`, `README_FIRST.md` and the validation transcripts — are in `release/`.
 
 This repository is the reproduction package promised by the manuscript's Code availability statement:
 
@@ -56,7 +55,7 @@ This repository is the reproduction package promised by the manuscript's Code av
 It therefore contains, next to the toolkit, the study-specific analysis code (`analysis/`), the inputs
 those analyses start from (`raw_tables/`), the deposited derived tables (`processed_tables/`, including
 Supplementary Data 1–14, Supplementary Tables 1–20 and the per-figure source data) and the production figure
-code (`figures/build/`, main Figs. 1–5 and Extended Data Figs. 1–9). `docs/REPRODUCING_FIGURES.md` walks
+code (`figures/scripts/`, main Figs. 1–5 and Extended Data Figs. 1–9). `docs/REPRODUCING_FIGURES.md` walks
 through the full chain raw table → analysis script → processed table → figure and states which archive
 provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of every tracked file.
 
@@ -74,8 +73,7 @@ provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of 
 | `raw_tables/` | **Raw input tables** used by the manuscript analyses (sample-level D values, Tara predictors, CMIP6 latitude–year field, network edge/node lists, rhodopsin metadata) |
 | `analysis/` | Analysis scripts, including `Predict_D-index_noCO3.py` (the final seven-predictor framework; needs optional external inputs, see the file header): SPOT time series, heatwave inference, Tara calibration and validation, CMIP6 projections and dominance fronts, genome tables, pN/pS and the association network |
 | `processed_tables/` | **Analysis and figure output tables**: Supplementary Data 1–14 (including the curated gene list, Data 14), Supplementary Tables 1–20, figure source data for main Figs. 1–5 and Extended Data Figs. 1–9, model and statistics tables, genome microdiversity, phylogenies, gridded CMIP6 fields |
-| `figures/` | Figure-generation scripts: `figures/build/` holds the Nature-spec production scripts for main Figs. 1–5 and Extended Data Figs. 1–9; the five earlier scripts render the same panels through the `dindex` API and assemble the Supplementary Figures |
-| `release/` | Reviewer release 0.1.2: wheel, source archive, `SHA256SUMS.txt`, `README_FIRST.md` and the validation transcripts |
+| `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5 and Extended Data Figs. 1–9; the submission's Supplementary Figures are deposited as final assets (see `figures/README.md`) |
 | `outputs/` | Written by the analysis and figure scripts (ignored by git) |
 | `RUN.md`, `run_checks.sh` | How to verify and rerun the package on any machine |
 
