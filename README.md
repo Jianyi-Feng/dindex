@@ -73,7 +73,7 @@ provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of 
 | `raw_tables/` | **Raw input tables** used by the manuscript analyses (sample-level D values, Tara predictors, CMIP6 latitude–year field, network edge/node lists, rhodopsin metadata) |
 | `analysis/` | Analysis scripts, including `Predict_D-index_noCO3.py` (the final seven-predictor framework; needs optional external inputs, see the file header): SPOT time series, heatwave inference, Tara calibration and validation, CMIP6 projections and dominance fronts, genome tables, pN/pS and the association network |
 | `processed_tables/` | **Analysis and figure output tables**: Supplementary Data 1–14 (including the curated gene list, Data 14), Supplementary Tables 1–20, figure source data for main Figs. 1–5 and Extended Data Figs. 1–9, model and statistics tables, genome microdiversity, phylogenies, gridded CMIP6 fields |
-| `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5 and Extended Data Figs. 1–9; the submission's Supplementary Figures are deposited as final assets (see `figures/README.md`) |
+| `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5, Extended Data Figs. 1–9 and Supplementary Figs. 1–5 (Supplementary Fig. 6 is an author-drawn asset); see `figures/README.md` |
 | `outputs/` | Written by the analysis and figure scripts (ignored by git) |
 | `RUN.md`, `run_checks.sh` | How to verify and rerun the package on any machine |
 

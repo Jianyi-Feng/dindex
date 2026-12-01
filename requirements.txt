@@ -18,7 +18,7 @@ pyshp>=2.3             # coastline shapefiles
 Pillow>=10.0           # raster panels in figures/scripts/build_main.py
 networkx>=2.8          # association network in analysis/pnps_and_network.py
 openpyxl>=3.1          # Supplementary Table workbooks
-python-docx>=1.1       # Supplementary Figures DOCX builder
+biopython>=1.81        # tree parsing for Supplementary Figs. 1-2
 
 # tests
 pytest>=7

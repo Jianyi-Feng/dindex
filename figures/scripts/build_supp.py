@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Redraw Supplementary Figs 1, 2, 3 and 5 from files deposited in this repository.
+"""Redraw Supplementary Figs 1-5 from files deposited in this repository.
 
 Every path below is repository-relative (root = two levels above this file), so a fresh
 clone reproduces the figures without any author-side directory.  Output goes to

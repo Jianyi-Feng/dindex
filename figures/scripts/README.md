@@ -1,4 +1,4 @@
-# Figure build scripts (main Figs. 1–5 and Extended Data Figs. 1–9)
+# Figure build scripts (main Figs. 1–5, Extended Data Figs. 1–9, Supplementary Figs. 1–5)
 
 These are the production scripts for the submitted figures: the build that renders every main figure
 and every Extended Data figure to the Nature production spec (183 or 89 mm wide, Arial 5–7 pt, panel labels
@@ -13,6 +13,7 @@ fallbacks listed under [Changes from the original scripts](#changes-from-the-ori
 | `build_main.py` | Main Figs. 1–5 (`fig1()` … `fig5()`); writes `<figure>.pdf` / `<figure>.png` and a `extra_source_main_*.pkl` with the regenerated per-figure source data |
 | `build_ed.py` | Extended Data Figs. 1–9 (`ed1()` … `ed9()`); writes the PDF/PNG pair and `extra_source_ed_*.pkl` |
 | `gvstyle.py` | The house style: colours (Imitervirales blue `#0072B2`, Algavirales vermilion `#D55E00`, event purple, host green), figure sizes, rcParams, `save()` |
+| `build_supp.py` | Supplementary Figs. 1–5 (`s1()` … `s5()`); S6 is an author-drawn asset and is not rendered here |
 | `qa_figures.py` | Objective check of every PDF in a folder: width 89/183 mm, height ≤ 170 mm, text 5–7 pt, panel labels 8 pt, Arial |
 
 ## Running
@@ -23,6 +24,7 @@ python figures/scripts/build_main.py            # all main figures
 python figures/scripts/build_main.py 2 4        # only Figs. 2 and 4
 python figures/scripts/build_ed.py              # all Extended Data figures
 python figures/scripts/build_ed.py 7            # only Extended Data Fig. 7
+python figures/scripts/build_supp.py 1 2 3 4 5  # Supplementary Figs. 1-5
 python figures/scripts/qa_figures.py            # check the PDFs written to outputs/figures
 ```
 

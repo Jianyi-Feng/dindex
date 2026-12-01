@@ -99,12 +99,15 @@ their exact deposited fallbacks, are listed in `figures/scripts/README.md`. In s
 | Fig. 4 | `build_main.py:fig4()` | `figure_source_data/Fig4_hosts_and_fronts_source_data.xlsx` |
 | Fig. 5 | `build_main.py:fig5()` | `figure_source_data/Fig5_interpret_source_data.xlsx` + `supplementary_data/Supplementary_Data_7_*` |
 | Extended Data Figs. 1–9 | `build_ed.py:ed1()` … `ed9()` | `figure_source_data/ExtendedDataFig1…9_*_source_data.xlsx` |
+| Supplementary Figs. 1–5 | `build_supp.py:s1()` … `s5()` | `figure_source_data/SupplementaryFig1…5_*_source_data.xlsx`, tree files in `processed_tables/phylogenies/`, `raw_tables/SPOT_18S_GV_network_*.csv` |
 
-Supplementary Figures and their per-figure source data. `figures/README.md` documents their render order, the
-matplotlib version used for the published PDFs, and the Arial requirement.
-
-Supplementary Figs. 1 and 2 are raster exports of the iTOL phylogeny and the gene heatmap; they are generated
-outside these scripts and carried through unchanged.
+Supplementary Figs. 1–5 are rendered by `figures/scripts/build_supp.py` (`python figures/scripts/build_supp.py 1 2 3 4 5`);
+S1 and S2 read the deposited tree files, iTOL annotations and `Supplementary_Table_17_phylogeny_metadata.xlsx` plus the
+gene-trait table, S3 reads `SupplementaryFig3_source_data.xlsx` together with `SupplementaryFig3_model_maps.npz`
+(per-model 2° gridded fields), S4 reads the deposited pN/pS test tables, and S5 reads
+`raw_tables/SPOT_18S_GV_network_edges.csv` and `..._nodes.csv`. Supplementary Fig. 6 is an author-drawn asset that is
+not regenerated here. `figures/README.md` documents the render order, the matplotlib version used for the published
+PDFs, and the Arial requirement.
 
 ## Environment and randomness
 
