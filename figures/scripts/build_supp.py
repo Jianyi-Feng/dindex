@@ -370,49 +370,68 @@ def _col(d, *names):
     raise KeyError('none of %s in %s' % (names, list(d.columns)))
 
 
+def _let(ax, s, x_ax=0.10):
+    b = ax.get_position()
+    ax.figure.text(b.x0 - 0.014, b.y1 + 0.015, s, fontsize=G.fs(8), fontweight='bold', ha='left', va='center')
+
+
 def s4():
     a = pd.read_excel(SUPT / 'Supplementary_Table_14_pNpS.xlsx', 'A_order_tests')
     b = pd.read_excel(SUPT / 'Supplementary_Table_14_pNpS.xlsx', 'B_curated_pathway_tests')
     if 'filter' in a.columns:
         a = a[~a['filter'].astype(str).str.contains('pooled')]
     a['u'] = np.where(a['unit'].astype(str).str.startswith('genome'), 'genome', 'gene')
-    tiers = [t for t in list('ABCDE') if t in set(a.tier)]
-    fig = G.figure(183, 66)
-    gs = fig.add_gridspec(1, 3, left=0.07, right=0.985, top=0.88, bottom=0.2, wspace=0.62, width_ratios=[1, 1, 1.35])
+    tiers = [t for t in list('ABCDE') if t in set(a['tier'])]
+    fig = G.figure(183, 78)
+    gs = fig.add_gridspec(1, 3, left=0.085, right=0.985, top=0.855, bottom=0.165,
+                          wspace=0.80, width_ratios=[1.0, 0.85, 1.55])
+
     ax = fig.add_subplot(gs[0])
     for u, ls, mk in (('genome', '-', 's'), ('gene', (0, (3, 1.5)), 'o')):
-        d = a[a.u == u].drop_duplicates('tier').set_index('tier').loc[tiers]
-        ax.plot(range(len(tiers)), d.median_I, ls=ls, marker=mk, color=G.IMI, ms=3, label=f'Imitervirales, {u}')
-        ax.plot(range(len(tiers)), d.median_A, ls=ls, marker=mk, color=G.ALG, ms=3, label=f'Algavirales, {u}')
+        d = a[a['u'] == u].drop_duplicates('tier').set_index('tier').loc[tiers]
+        ax.plot(range(len(tiers)), d['median_I'], ls=ls, marker=mk, color=G.IMI, ms=2.8,
+                label='Imitervirales, ' + u)
+        ax.plot(range(len(tiers)), d['median_A'], ls=ls, marker=mk, color=G.ALG, ms=2.8,
+                label='Algavirales, ' + u)
     ax.set_xticks(range(len(tiers))); ax.set_xticklabels(tiers)
-    ax.set_xlabel('Reporting tier'); ax.set_ylabel('Median pN/pS'); ax.set_title('Order medians across filters')
-    ax.legend(loc='upper center', ncol=1, fontsize=5.5, labelspacing=0.2, handlelength=2.2); lab(ax, 'a')
+    ax.set_xlabel('Reporting tier'); ax.set_ylabel('Median pN/pS')
+    ax.set_title('Order medians', loc='left', x=0.14)
+    ax.set_ylim(0.095, 0.185)
+    ax.legend(loc='upper right', fontsize=G.fs(4.3), labelspacing=0.15, handlelength=1.7,
+              frameon=False, borderaxespad=0.1)
+    _let(ax, 'a')
 
     ax = fig.add_subplot(gs[1]); ax.axvline(0, color=LT, lw=0.5)
-    for u, off, kw in (('genome', -0.13, dict(marker='s', mfc=DK, mec=DK)),
-                       ('gene', 0.13, dict(marker='o', mfc='white', mec=DK))):
-        d = a[a.u == u].drop_duplicates('tier').set_index('tier').loc[tiers]
+    for u, off, kw in (('genome', -0.14, dict(marker='s', mfc=DK, mec=DK)),
+                       ('gene', 0.14, dict(marker='o', mfc='white', mec=DK))):
+        d = a[a['u'] == u].drop_duplicates('tier').set_index('tier').loc[tiers]
         for i, r in enumerate(d.itertuples()):
             ax.plot([r.CI_low, r.CI_high], [i + off, i + off], color=DK, lw=0.8)
-            ax.plot(r.cliffs_delta, i + off, ms=3.2, mew=0.7, ls='none', **kw)
-        ax.plot([], [], ls='none', ms=3.2, mew=0.7, label='Genome (primary)' if u == 'genome' else 'Gene (nested)', **kw)
+            ax.plot(r.cliffs_delta, i + off, ms=3.0, mew=0.7, ls='none', **kw)
+        ax.plot([], [], ls='none', ms=3.0, mew=0.7,
+                label='Genome (primary)' if u == 'genome' else 'Gene (nested)', **kw)
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
-    ax.set_ylabel('Reporting tier'); ax.set_xlabel("Cliff's delta, Imitervirales - Algavirales")
-    ax.set_title('Order effect'); ax.legend(loc='center right', fontsize=5.5, handletextpad=0.2, borderaxespad=0); lab(ax, 'b')
+    ax.set_xlabel("Cliff's delta (I - A)")
+    ax.set_title('Order effect', loc='left', x=0.16)
+    ax.legend(loc='lower left', fontsize=G.fs(4.3), handletextpad=0.2, borderaxespad=0.1, frameon=False)
+    _let(ax, 'b')
 
     ax = fig.add_subplot(gs[2]); ax.axvline(0, color=LT, lw=0.5)
-    up = _col(b, 'unit_of_analysis', 'unit')
     bp = _col(b, 'BH_P', 'BH_P_value', 'P_BH')
-    d = b[(b.tier == 'D') & b[bp].notna()].copy().sort_values('cliffs_delta')
+    d = b[(b['tier'] == 'D') & b[bp].notna()].copy().sort_values('cliffs_delta')
     for i, r in enumerate(d.itertuples()):
         sig = getattr(r, bp) < 0.05
         ax.plot([r.cliffs_delta_CI_low, r.cliffs_delta_CI_high], [i, i], color=DK if sig else MD, lw=0.8)
-        ax.plot(r.cliffs_delta, i, 'o', ms=3.4, mew=0.7, mfc=DK if sig else 'white', mec=DK if sig else MD)
-    ax.set_yticks(range(len(d))); ax.set_yticklabels(d.Pathway)
-    ax.set_xlabel("Cliff's delta, pathway - other curated genes"); ax.set_title('Curated pathways, tier D')
-    ax.plot([], [], 'o', ms=3.4, mfc=DK, mec=DK, label='Adjusted P < 0.05')
-    ax.plot([], [], 'o', ms=3.4, mew=0.7, mfc='white', mec=MD, label='Not significant')
-    ax.legend(loc='upper left', fontsize=5.5, handletextpad=0.2); lab(ax, 'c', 34)
+        ax.plot(r.cliffs_delta, i, 'o', ms=3.2, mew=0.7,
+                mfc=DK if sig else 'white', mec=DK if sig else MD)
+    ax.set_yticks(range(len(d))); ax.set_yticklabels(d['Pathway'], fontsize=G.fs(4.5))
+    ax.set_xlabel("Cliff's delta vs the rest")
+    ax.set_title('Curated pathways (D)', loc='left', x=0.06)
+    ax.plot([], [], 'o', ms=3.2, mfc=DK, mec=DK, label='Adjusted P < 0.05')
+    ax.plot([], [], 'o', ms=3.2, mew=0.7, mfc='white', mec=MD, label='Not significant')
+    ax.legend(loc='upper left', bbox_to_anchor=(0.02, 0.99), fontsize=G.fs(4.3),
+              handletextpad=0.2, frameon=False, borderaxespad=0.0)
+    _let(ax, 'c')
     G.save(fig, str(OUT / 'SupplementaryFig4_pNpS'))
 F = {'1': s1, '2': s2, '3': s3, '4': s4, '5': s5}
 if __name__ == '__main__':
