@@ -99,7 +99,7 @@ def s1():
     tips, th, r, R, dth = layout(tr)
     OC = {'Imitervirales': G.IMI, 'Algavirales': G.ALG, 'Pimascovirales': '#3D4A63',
           'Pandoravirales': '#7A879B', 'Chitovirales': '#A9B3C2', 'Asfuvirales': '#D0D6DF'}
-    ax = polar(fig, [0.005, 0.02, 0.5, 0.9])
+    ax = polar(fig, [0.035, 0.02, 0.465, 0.9])
     draw_tree(ax, tr, th, r, lambda c: OC[tax.Order[c.name]] if tax.Order[c.name] in ('Imitervirales', 'Algavirales') else '#3D4A63')
     sup = [(th[c], r[c]) for c in tr.get_nonterminals() if support(c) > 95]
     ax.scatter([a for a, _ in sup], [b for _, b in sup], s=0.35, color=DK, lw=0, zorder=3, alpha=0.7)
@@ -145,7 +145,7 @@ def s1():
     else:
         tb.root_at_midpoint()
     tips, th, r, R, dth = layout(tb)
-    ax = polar(fig, [0.495, 0.02, 0.5, 0.9])
+    ax = polar(fig, [0.505, 0.02, 0.48, 0.9])
     draw_tree(ax, tb, th, r, lambda c: DK, lw=0.35)
     sup = [(th[c], r[c]) for c in tb.get_nonterminals() if support(c) > 95]
     ax.scatter([a for a, _ in sup], [b for _, b in sup], s=1.6, color=DK, lw=0, zorder=3, alpha=0.7)
@@ -276,7 +276,7 @@ def s3():
     vmax = max(np.nanmax(m) for m in M.values())
     seq = {o: mpl.colors.LinearSegmentedColormap.from_list('s' + o, ['#FFFFFF', G.IMI if o.startswith('I') else G.ALG]) for o in DL}
     div = {o: mpl.colors.LinearSegmentedColormap.from_list('d' + o, ['#5F6B7A', '#F7F7F7', G.IMI if o.startswith('I') else G.ALG]) for o in DL}
-    fig = G.figure(183, 150); pc = ccrs.PlateCarree(); let = iter('abcdefghi')
+    fig = G.figure(183, 134); pc = ccrs.PlateCarree(); let = iter('abcdefghi')
     for r, o in enumerate(('Imitervirales', 'Algavirales')):
         y0 = 0.785 - r * 0.27
         for k, (dec, ttl) in enumerate((('2000s', '2000s'), ('2090s', '2090s'), (None, 'change, 2000s to 2090s'))):
@@ -294,7 +294,7 @@ def s3():
                 cb = fig.colorbar(pm, cax=cax, orientation='horizontal', ticks=[0, 0.4, 0.8] if k == 1 else [-0.1, 0, 0.1])
                 cb.outline.set_linewidth(0.4); cax.tick_params(length=1.5, width=0.4, labelsize=5.5, pad=1)
                 cb.set_label('Predicted relative abundance' if k == 1 else 'Change in relative abundance', fontsize=5.5, labelpad=1)
-    ax = fig.add_axes([0.075, 0.07, 0.24, 0.3]); ax.axhline(0, color=LT, lw=0.5)
+    ax = fig.add_axes([0.075, 0.135, 0.24, 0.285]); ax.axhline(0, color=LT, lw=0.5)
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for dec, ls in (('2000-2009', '-'), ('2090-2099', (0, (3, 1.5)))):
             g_ = prof[(prof.order == o) & (prof.decade == dec)].groupby('lat1').v.mean()
@@ -303,7 +303,7 @@ def s3():
     ax.set_title('Zonal means'); ax.set_xlim(0.1, 1.0); ax.set_xticks([0.2, 0.4, 0.6])
     ax.legend(handles=[Line2D([], [], color=DK, label='2000s'), Line2D([], [], color=DK, ls=(0, (3, 1.5)), label='2090s')],
               loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0); ag = ax
-    ax = fig.add_axes([0.435, 0.07, 0.22, 0.3]); ax.axvline(0, color=DK, lw=0.4)
+    ax = fig.add_axes([0.435, 0.135, 0.22, 0.285]); ax.axvline(0, color=DK, lw=0.4)
     bl = [f'{abs(lo)}-{abs(lo + 15)}° ' + ('S' if lo < 0 else 'N') for lo in range(-90, 90, 15)]
     for j, (o, c) in enumerate((('Imitervirales', G.IMI), ('Algavirales', G.ALG))):
         d0 = traj[(traj.order == o) & (traj.decade == '2000-2009')].groupby('band_i').v.mean()
@@ -311,7 +311,7 @@ def s3():
         ax.barh(np.arange(12) + (0.19 if j == 0 else -0.19), (d1 - d0).reindex(range(12)).values, 0.38, color=c, lw=0)
     ax.set_yticks(range(12)); ax.set_yticklabels(bl, fontsize=5.5)
     ax.set_xlabel('Change in relative abundance'); ax.set_title('Change by latitude band'); ah = ax
-    ax = fig.add_axes([0.75, 0.07, 0.235, 0.3])
+    ax = fig.add_axes([0.75, 0.135, 0.235, 0.285])
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for e in sorted(traj.ESM.unique()):
             g_ = traj[(traj.order == o) & (traj.ESM == e) & (traj.band_i == 9)].sort_values('year')
@@ -321,8 +321,8 @@ def s3():
     ax.legend(handles=[Line2D([], [], ls='none', marker=G.ESM[e]['marker'], mfc='white', mec=DK, ms=2.8, mew=0.6, label=e)
                        for e in sorted(traj.ESM.unique())], loc='center left', bbox_to_anchor=(0, 0.47),
               fontsize=5.3, handletextpad=0.1, labelspacing=0.2); ai = ax
-    for _a, _s in ((ag, 'g'), (ah, 'h'), (ai, 'i')):
-        _b = _a.get_position(); _a.set_title(_a.get_title(), loc='left', x=0.10)
+    for _a, _s, _t in ((ag, 'g', 'Zonal means'), (ah, 'h', 'Change by latitude band'), (ai, 'i', 'Trajectories, 45-60 N')):
+        _b = _a.get_position(); _a.set_title(_t, loc='left', x=0.10)
         fig.text(_b.x0 - 0.014, _b.y1 + 0.008, _s, fontsize=8, fontweight='bold', va='center')
     G.save(fig, str(OUT / 'SupplementaryFig3_projected_components'))
 
@@ -340,7 +340,7 @@ def s5():
     pos.update({k: (1.0, 1 - (i + 0.5) / len(vir)) for i, k in enumerate(vir.id)})
     HOSTS = {'Mamiellophyceae', 'Prymnesiophyceae'}
     vc = lambda k: G.IMI if k == 'Imitervirales' else G.ALG if k == 'Algavirales' else MD
-    fig = G.figure(140, 122); ax = fig.add_axes([0.3, 0.1, 0.42, 0.82])
+    fig = G.figure(112, 112); ax = fig.add_axes([0.285, 0.085, 0.45, 0.84])
     for r in e.itertuples():
         (x1, y1), (x2, y2) = pos[r.source], pos[r.target]
         c = vc(r.target if pos.get(r.target, (0,))[0] == 1 else r.source)
@@ -351,10 +351,10 @@ def s5():
         ax.scatter([pos[k][0] for k in fr.id], [pos[k][1] for k in fr.id], s=6 + 4.2 * np.sqrt(fr.weighted_degree),
                    c=cols, marker=mk, edgecolors='white', linewidths=0.5, zorder=3)
     for k in euk.id:
-        ax.text(-0.055, pos[k][1], k.replace('_', ' '), ha='right', va='center', fontsize=6,
+        ax.text(-0.075, pos[k][1], k.replace('_', ' '), ha='right', va='center', fontsize=6,
                 color=G.HOST if k in HOSTS else DK, fontweight='bold' if k in HOSTS else 'normal')
     for k in vir.id:
-        ax.text(1.07, pos[k][1], k.replace('_', ' '), ha='left', va='center', fontsize=6.5,
+        ax.text(1.085, pos[k][1], k.replace('_', ' '), ha='left', va='center', fontsize=6.5,
                 color=vc(k) if vc(k) != MD else DK, fontweight='bold' if vc(k) != MD else 'normal')
     ax.text(0, 1.02, 'Eukaryotic 18S classes', ha='center', va='bottom', fontsize=7, fontweight='bold')
     ax.text(1, 1.02, 'Giant-virus orders', ha='center', va='bottom', fontsize=7, fontweight='bold')
@@ -388,8 +388,8 @@ def s4():
     a['u'] = np.where(a['unit'].astype(str).str.startswith('genome'), 'genome', 'gene')
     tiers = [t for t in list('ABCDE') if t in set(a['tier'])]
     fig = G.figure(183, 78)
-    gs = fig.add_gridspec(1, 3, left=0.085, right=0.985, top=0.855, bottom=0.165,
-                          wspace=0.80, width_ratios=[1.0, 0.85, 1.55])
+    gs = fig.add_gridspec(1, 3, left=0.075, right=0.985, top=0.855, bottom=0.165,
+                          wspace=0.55, width_ratios=[1.1, 0.85, 1.5])
 
     ax = fig.add_subplot(gs[0])
     for u, ls, mk in (('genome', '-', 's'), ('gene', (0, (3, 1.5)), 'o')):
@@ -414,11 +414,12 @@ def s4():
             ax.plot([r.CI_low, r.CI_high], [i + off, i + off], color=DK, lw=0.8)
             ax.plot(r.cliffs_delta, i + off, ms=3.0, mew=0.7, ls='none', **kw)
         ax.plot([], [], ls='none', ms=3.0, mew=0.7,
-                label='Genome (primary)' if u == 'genome' else 'Gene (nested)', **kw)
+                label='Genome' if u == 'genome' else 'Gene', **kw)
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
     ax.set_xlabel("Cliff's delta (I - A)")
     ax.set_title('Order effect', loc='left', x=0.16)
-    ax.legend(loc='upper left', fontsize=G.fs(4.3), handletextpad=0.2, borderaxespad=0.1, frameon=False)
+    ax.legend(loc='center left', bbox_to_anchor=(-0.01, 0.31), fontsize=G.fs(4.2),
+              handletextpad=0.15, borderaxespad=0.0, frameon=False)
     _let(ax, 'b')
 
     ax = fig.add_subplot(gs[2]); ax.axvline(0, color=LT, lw=0.5)
