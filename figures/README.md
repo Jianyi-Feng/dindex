@@ -1,4 +1,4 @@
-# Figure scripts
+﻿# Figure scripts
 
 ## Production scripts (`figures/scripts/`)
 
@@ -34,4 +34,3 @@ The published PDFs were rendered with matplotlib 3.11.2 and Arial; `requirements
 Arial is a licensed font and is not included - install it on the render host (e.g.
 `ttf-mscorefonts-installer`, or copy the four Arial faces into `~/.fonts` and run `fc-cache -f -v`).
 `scripts/check_render_env.py` verifies both.
-Supplementary Figs. 1-5 are also archived as PNG/PDF in `figures/supplementary/` (rendered by `build_supp.py`).
