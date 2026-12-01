@@ -1,4 +1,4 @@
-# inStrain pN/pS output for Supplementary Fig. 9
+# inStrain pN/pS output for Extended Data Fig. 9
 
 Tables and statistics for the pN/pS paragraph of Supplementary Note 6.2
 ("pN/pS analyses") — the SI caption needs *"the final pathway-level sample sizes,
@@ -211,7 +211,7 @@ All in `tables/instrain/` (mirrored in `D_index_analysis/out/instrain/`).
 | `inStrain_pNpS_order_tests.csv` | 85 | Imitervirales vs Algavirales per tier, at gene and genome unit, overall and within each pathway, with BH-*P* |
 | `inStrain_pNpS_threshold_sensitivity.csv` | 23 | the five tiers plus an 18-cell coverage × breadth ladder, each with counts and medians |
 | `inStrain_pNpS_thresholds_and_provenance.csv` | 12 | every threshold, where it comes from, and the evidence that it was applied |
-| `inStrain_pNpS_SI_caption_numbers.csv` | 57 | ready-to-quote numbers for the Supplementary Fig. 9 caption |
+| `inStrain_pNpS_SI_caption_numbers.csv` | 57 | ready-to-quote numbers for the Extended Data Fig. 9 caption |
 | `inStrain_pNpS_QC.csv` | 25 | the checks listed in §1, including the three exact identities |
 
 ## 7. Caveats a reviewer may raise
