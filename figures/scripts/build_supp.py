@@ -258,6 +258,7 @@ DECS = [f'{y}-{y + 9}' for y in range(2000, 2100, 10)]
 
 
 def s3():
+    G.use(1.10)
     import cartopy.crs as ccrs, cartopy.feature as cf
     mp = pd.read_excel(SD / 'SupplementaryFig3_source_data.xlsx', 'a_f_maps_2deg')
     lon2 = -179 + 2 * np.arange(180); lat2 = -89 + 2 * np.arange(90)
@@ -301,15 +302,15 @@ def s3():
     ax.set_xlabel('Predicted relative abundance'); ax.set_ylabel('Latitude (°)'); ax.set_yticks(range(-90, 91, 30))
     ax.set_title('Zonal means'); ax.set_xlim(0.1, 1.0); ax.set_xticks([0.2, 0.4, 0.6])
     ax.legend(handles=[Line2D([], [], color=DK, label='2000s'), Line2D([], [], color=DK, ls=(0, (3, 1.5)), label='2090s')],
-              loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0); lab(ax, 'g')
+              loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0); ag = ax
     ax = fig.add_axes([0.435, 0.07, 0.22, 0.3]); ax.axvline(0, color=DK, lw=0.4)
-    bl = [f'{abs(lo)}-{abs(lo + 15)}° {"S" if lo < 0 else "N"}' for lo in range(90, -90, -15)]
+    bl = [f'{abs(lo)}-{abs(lo + 15)}° ' + ('S' if lo < 0 else 'N') for lo in range(-90, 90, 15)]
     for j, (o, c) in enumerate((('Imitervirales', G.IMI), ('Algavirales', G.ALG))):
         d0 = traj[(traj.order == o) & (traj.decade == '2000-2009')].groupby('band_i').v.mean()
         d1 = traj[(traj.order == o) & (traj.decade == '2090-2099')].groupby('band_i').v.mean()
         ax.barh(np.arange(12) + (0.19 if j == 0 else -0.19), (d1 - d0).reindex(range(12)).values, 0.38, color=c, lw=0)
     ax.set_yticks(range(12)); ax.set_yticklabels(bl, fontsize=5.5)
-    ax.set_xlabel('Change in relative abundance'); ax.set_title('Change by latitude band'); lab(ax, 'h', 15)
+    ax.set_xlabel('Change in relative abundance'); ax.set_title('Change by latitude band'); ah = ax
     ax = fig.add_axes([0.75, 0.07, 0.235, 0.3])
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for e in sorted(traj.ESM.unique()):
@@ -319,7 +320,10 @@ def s3():
     ax.set_title('Trajectories, 45-60° N')
     ax.legend(handles=[Line2D([], [], ls='none', marker=G.ESM[e]['marker'], mfc='white', mec=DK, ms=2.8, mew=0.6, label=e)
                        for e in sorted(traj.ESM.unique())], loc='center left', bbox_to_anchor=(0, 0.47),
-              fontsize=5.3, handletextpad=0.1, labelspacing=0.2); lab(ax, 'i')
+              fontsize=5.3, handletextpad=0.1, labelspacing=0.2); ai = ax
+    for _a, _s in ((ag, 'g'), (ah, 'h'), (ai, 'i')):
+        _b = _a.get_position(); _a.set_title(_a.get_title(), loc='left', x=0.10)
+        fig.text(_b.x0 - 0.014, _b.y1 + 0.008, _s, fontsize=8, fontweight='bold', va='center')
     G.save(fig, str(OUT / 'SupplementaryFig3_projected_components'))
 
 
@@ -376,6 +380,7 @@ def _let(ax, s, x_ax=0.10):
 
 
 def s4():
+    G.use(1.10)
     a = pd.read_excel(SUPT / 'Supplementary_Table_14_pNpS.xlsx', 'A_order_tests')
     b = pd.read_excel(SUPT / 'Supplementary_Table_14_pNpS.xlsx', 'B_curated_pathway_tests')
     if 'filter' in a.columns:
@@ -413,7 +418,7 @@ def s4():
     ax.set_yticks(range(len(tiers))); ax.set_yticklabels(tiers); ax.invert_yaxis()
     ax.set_xlabel("Cliff's delta (I - A)")
     ax.set_title('Order effect', loc='left', x=0.16)
-    ax.legend(loc='lower left', fontsize=G.fs(4.3), handletextpad=0.2, borderaxespad=0.1, frameon=False)
+    ax.legend(loc='upper left', fontsize=G.fs(4.3), handletextpad=0.2, borderaxespad=0.1, frameon=False)
     _let(ax, 'b')
 
     ax = fig.add_subplot(gs[2]); ax.axvline(0, color=LT, lw=0.5)
