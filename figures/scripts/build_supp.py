@@ -282,9 +282,9 @@ def s3():
            'Algavirales': mpl.colors.LinearSegmentedColormap.from_list('a', ['#FFFFFF', G.ALG])}
     div = {'Imitervirales': mpl.colors.LinearSegmentedColormap.from_list('di', ['#5F6B7A', '#F7F7F7', G.IMI]),
            'Algavirales': mpl.colors.LinearSegmentedColormap.from_list('da', ['#5F6B7A', '#F7F7F7', G.ALG])}
-    fig = G.figure(183, 140); pc = ccrs.PlateCarree(); let = iter('abcdefghi'); axes = []
+    fig = G.figure(183, 125); pc = ccrs.PlateCarree(); let = iter('abcdefghi'); axes = []
     for r, o in enumerate(ORDERS):
-        y0 = 0.785 - r * 0.27
+        y0 = 0.720 - r * 0.250
         for k, ttl in enumerate(('2000s', '2090s', 'change, 2000s to 2090s')):
             ax = fig.add_axes([0.02 + k * 0.33, y0, 0.3, 0.175], projection=ccrs.Robinson(central_longitude=-160))
             ax.set_global(); ax.spines['geo'].set_linewidth(0.5)
@@ -304,7 +304,7 @@ def s3():
                 cb = fig.colorbar(pm, cax=cax, orientation='horizontal', ticks=[0, 0.4, 0.8] if k == 1 else [-0.1, 0, 0.1])
                 cb.outline.set_linewidth(0.4); cax.tick_params(length=1.5, width=0.4, labelsize=5.5, pad=1)
                 cb.set_label('Predicted relative abundance' if k == 1 else 'Change in relative abundance', fontsize=5.5, labelpad=1)
-    ag = fig.add_axes([0.075, 0.155, 0.24, 0.290]); ag.axhline(0, color=LT, lw=0.5)
+    ag = fig.add_axes([0.075, 0.085, 0.24, 0.300]); ag.axhline(0, color=LT, lw=0.5)
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for dec, ls in (('2000-2009', '-'), ('2090-2099', (0, (3, 1.5)))):
             g_ = prof[(prof.order == o) & (prof.decade == dec)].groupby('lat1').v.mean()
@@ -313,7 +313,7 @@ def s3():
     ag.set_title('Zonal means', loc='left', x=0.10); ag.set_xlim(0.1, 1.0); ag.set_xticks([0.2, 0.4, 0.6])
     ag.legend(handles=[Line2D([], [], color=DK, label='2000s'), Line2D([], [], color=DK, ls=(0, (3, 1.5)), label='2090s')],
               loc='upper right', fontsize=5.5, handlelength=2.2, borderaxespad=0)
-    ah = fig.add_axes([0.435, 0.155, 0.22, 0.290]); ah.axvline(0, color=DK, lw=0.4)
+    ah = fig.add_axes([0.435, 0.085, 0.22, 0.300]); ah.axvline(0, color=DK, lw=0.4)
     bl = [f'{abs(lo)}-{abs(lo + 15)}° ' + ('S' if lo < 0 else 'N') for lo in range(-90, 90, 15)]
     for j, (o, c) in enumerate((('Imitervirales', G.IMI), ('Algavirales', G.ALG))):
         d0 = traj[(traj.order == o) & (traj.decade == '2000-2009')].groupby('band_i').v.mean()
@@ -321,7 +321,7 @@ def s3():
         ah.barh(np.arange(12) + (0.19 if j == 0 else -0.19), (d1 - d0).reindex(range(12)).values, 0.38, color=c, lw=0)
     ah.set_yticks(range(12)); ah.set_yticklabels(bl, fontsize=5.5)
     ah.set_xlabel('Change in relative abundance'); ah.set_title('Change by latitude band', loc='left', x=0.10)
-    ai = fig.add_axes([0.75, 0.155, 0.235, 0.290])
+    ai = fig.add_axes([0.75, 0.085, 0.235, 0.300])
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for e in ESMS:
             g_ = traj[(traj.order == o) & (traj.ESM == e) & (traj.band_i == 9)].sort_values('year')
