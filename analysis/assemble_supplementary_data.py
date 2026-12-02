@@ -3,7 +3,8 @@
 Supplementary Data 1 (per-phylotype PolB catalogue: IDs, lengths, taxonomic assignment) cannot be assembled:
 no per-phylotype file exists in the workspace; only order-level counts (Supplementary Table 17) were deposited.
 Supplementary Data 10 lists current statistics only: rows replaced by the final ensemble
-by the removal of the mislabelled Tara pigment field are excluded, and every row names its source.
+by the removal of the mislabelled Tara pigment field are excluded. Each row carries only the statistic,
+its value, n, the interval and the P value.
 """
 from pathlib import Path
 import math
@@ -237,7 +238,7 @@ d10 = d10.drop(columns=[c for c in ("source_file", "source_script") if c in d10.
 #    11-character field (as many decimals as fit, trailing zeros dropped), scientific with two
 #    decimals below 1e-4.  Every displayed value is the computed value at that precision.
 # statistic labels are kept as computed
-d10["note"] = d10["note"].fillna("").str.replace("used in /", "gene-weighted sensitivity", regex=False).str.replace("archived archived", "archived", regex=False)
+d10 = d10.drop(columns=[c for c in ("note",) if c in d10.columns])
 for _col in ("value", "ci_low", "ci_high", "P"):
     d10[_col] = [display_number(v) for v in d10[_col]]
 # n is a count: the deposited table prints it as an integer (the float dtype would add ".0").
