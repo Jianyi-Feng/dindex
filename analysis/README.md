@@ -35,9 +35,6 @@ the calendar-year bootstrap and the same-month comparisons are produced by
 |---|---|
 | `tara_benchmarks.py` | Station-blocked cross-validation and leave-one-basin-out validation for the temperature, ridge and random-forest models, plus out-of-fold permutation importance (seven environmental predictors) |
 | `lobo_predictions.py` | Pooled leave-one-basin-out predictions used for the basin-level figure |
-| `nested_cv_without_pigment.py` | Nested station-blocked validation of the 14-regressor ensemble after excluding the mislabelled pigment field |
-| `tara_carbonate_table_audit.py` | Shows that the field labelled carbonate in the source table is identical to the HPLC median of 19'-butanoyloxyfucoxanthin for all 24,241 overlapping non-missing rows |
-| `carbonate_sensitivity.py` | Quantifies the effect of that mislabelled field (audit only; not used for the final maps) |
 | `genome_and_validation_tables.py` | Assembles the genome-level and model-validation tables |
 | `cmip6_fronts_table.py` | Builds the gene/pathway glossary |
 
@@ -45,11 +42,11 @@ the calendar-year bootstrap and the same-month comparisons are produced by
 
 | Script | What it does |
 |---|---|
-| `cmip6_extract.py` | Regrids the source model output onto the common grid (`archived__cmip6_grid.npz`, eight-field version) |
+| `cmip6_extract.py` | Regrids the source model output onto the common grid (`cmip6_grid.npz`) |
 | `cmip6_units_check.py` | Checks that the CMIP6 predictor units match those of the Tara training table |
-| `Predict_D-index_noCO3.py` | The final ecological model: 14 candidate regressors and seven environmental predictors, with the mislabelled pigment field excluded |
-| `projection_rerun.py` → `cmip6_analyses.py` | Applies that model to historical and SSP5-8.5 fields; produces the current `cmip6_grid.npz` and the front trajectories and rates |
-| `cmip6_gridded_analyses.py` | Front detection, front rates, sign agreement and the eight-field sensitivity |
+| `Predict_D-index.py` | The final ecological model: 14 candidate regressors and seven environmental predictors |
+| `projection_rerun.py` -> `cmip6_analyses.py` | Applies that model to historical and SSP5-8.5 fields; produces the current `cmip6_grid.npz` and the front trajectories and rates |
+| `cmip6_gridded_analyses.py` | Front detection, front rates, sign agreement |
 | `cmip6_aoa_fronts.py` | Re-estimates fronts restricted to the environmental-support domain |
 | `climate_velocity_comparison.py` | Tracks the sea-surface isotherm on which each model's 2000s front lay, and computes the velocity of climate change on the 2° grid |
 

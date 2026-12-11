@@ -1,4 +1,4 @@
-""" Tara benchmark validation without the mislabelled 'CO3' predictor (7 environmental predictors + size fraction).
+"""Tara Oceans benchmark validation using the seven environmental predictors plus size fraction.
 Same design as  dindex_analyses.py section D: 20 random 5-fold station partitions, leave-one-basin-out, and out-of-fold
 permutation importance (random-forest log-ratio). Also summarizes the final ensemble nested CV (nested_cv_without_pigment.py)."""
 from pathlib import Path

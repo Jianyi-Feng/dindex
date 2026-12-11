@@ -1,6 +1,6 @@
-"""Gridded analyses of the  (no-'CO3') projection: fronts and rates per ESM, 2-degree maps and sign agreement, area of
-applicability (7 predictors, unchanged) near the  fronts, and fronts from applicable cells only. Carbonate-free designs from
-cmip6_gridded_analyses.py (temperature-only, random forest without CO3) and the archived  projection are merged for comparison."""
+"""Gridded CMIP6 analyses for the seven-predictor projection: fronts and rates per ESM,
+2-degree maps and sign agreement, environmental-support domain near the fronts,
+and fronts restricted to supported ocean cells."""
 from pathlib import Path
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
@@ -30,7 +30,7 @@ for esm in ESMS:
         pz = zonal(lat[inside], D[inside]); pz = pz[pz["size"] >= 20]
         fr_aoa += [dict(ESM=esm, decade=dec, year=YEAR[dec], hemisphere=h, front=f) for h, f in fronts(pz).items()]
         w = np.cos(np.radians(lat)); near = np.abs(D) < 0.15; polar = np.abs(lat) >= 60
-        aoa_rows.append(dict(spec="unweighted, 7 predictors (no CO3)", ESM=esm, decade=dec, threshold=thr, share_all=float((inside * w).sum() / w.sum()),
+        aoa_rows.append(dict(spec="unweighted, 7 predictors", ESM=esm, decade=dec, threshold=thr, share_all=float((inside * w).sum() / w.sum()),
                              share_near_front=float((inside * w)[near].sum() / w[near].sum()), share_polar=float((inside * w)[polar].sum() / w[polar].sum()),
                              conservative_threshold=thr_rng[0], share_all_conservative=float((inside_cons * w).sum() / w.sum()),
                              share_near_front_conservative=float((inside_cons * w)[near].sum() / w[near].sum()),
@@ -44,11 +44,11 @@ for esm in ESMS:
 pd.DataFrame(prof_rows).to_csv(HERE / "cmip6_zonal_profiles.csv", index=False)
 fr = pd.DataFrame(fr_rows); fa = pd.DataFrame(fr_aoa)
 rt = rate_table(fr, "final ensemble (7 predictors)"); ra = rate_table(fa, "final ensemble, AOA cells only")
-keep = {"supplied ensemble (gridded)": "archived final ensemble (8 predictors incl. mislabelled CO3)",
-        "temperature-only": "temperature-only", "random forest, 7 predictors (no CO3)": "random forest, 7 predictors"}
+keep = {"supplied ensemble (gridded)": "14-model ensemble (7 predictors)",
+        "temperature-only": "temperature-only", "random forest, 7 predictors": "random forest, 7 predictors"}
 # The early archived results are used only for the consistency check and are skipped when absent
-_old_rates = HERE / "archived__cmip6_front_rates_by_projection.csv"
-_old_traj = HERE / "archived__cmip6_front_trajectories.csv"
+_old_rates = HERE / "cmip6_front_rates_by_projection.csv"
+_old_traj = HERE / "cmip6_front_trajectories_by_projection.csv"
 if _old_rates.exists():
     _o = pd.read_csv(_old_rates)
     _o = _o[_o.projection.isin(keep)].assign(projection=lambda d: d.projection.map(keep))
@@ -102,7 +102,7 @@ with np.errstate(invalid="ignore"):
     np.savez_compressed(HERE / "cmip6_maps_2deg.npz", D2000=G0, D2090=G1, esms=np.array(ESMS))
     np.savez_compressed(HERE / "cmip6_aoa_2deg.npz", aoa2000=np.nanmean(np.stack([aoa_maps[(e, "2000-2009")] for e in ESMS]), 0),
                         aoa2090=np.nanmean(np.stack([aoa_maps[(e, "2090-2099")] for e in ESMS]), 0))
-_old_grid_path = HERE / "archived__cmip6_grid.npz"
+_old_grid_path = HERE / "cmip6_grid.npz"
 old_grid = np.load(_old_grid_path) if _old_grid_path.exists() else None
 cmp = []
 for esm in ESMS:

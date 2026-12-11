@@ -56,7 +56,7 @@ sample-level table (`raw_tables/SPOT_sample_Dindex.csv`, 167 samples, identical 
 for date-string formatting and a few ≤1e-9 rounding differences). If `DINDEX_INPUTS` points elsewhere, keep
 `raw_tables/` in the repository or copy the sample table next to the alternative inputs.
 
-## Figure → script → inputs
+## Figure -> script -> inputs
 
 ### Main figures (`build_main.py`)
 
@@ -64,7 +64,7 @@ for date-string formatting and a few ≤1e-9 rounding differences). If `DINDEX_I
 |---|---|---|---|
 | Fig. 1 | `fig1()` | `Fig1_derive` (`a_samples`, `b_viral_monthly`, `c_pico_monthly`, `d_micro_monthly`, `f_monthly_D`) | — |
 | Fig. 2 | `fig2()` | none (figures computed from the sample table) | `raw_tables/SPOT_sample_Dindex.csv` |
-| Fig. 3 | `fig3()` | `Fig3_validate` (`a_b_station_means`, `c_oof_predictions`, `d_model_transfer`, `f_year_assignments` → `e_year_assignments`, `g_per_phylotype` → `f_per_phylotype`); panel g also reads `Fig3_validate::g_niche_axes` when `DINDEX_STUDY_JSON` is unset | optional `03_within_order.json` |
+| Fig. 3 | `fig3()` | `Fig3_validate` (`a_b_station_means`, `c_oof_predictions`, `d_model_transfer`, `f_year_assignments` -> `e_year_assignments`, `g_per_phylotype` -> `f_per_phylotype`); panel g also reads `Fig3_validate::g_niche_axes` when `DINDEX_STUDY_JSON` is unset | optional `03_within_order.json` |
 | Fig. 4 | `fig4()` | `Fig4_hosts_and_fronts` (`a_station`, `b_cross_match`, `c_variance_partition`, `d_map_2deg_support_masked`, `e_rates_support_domain`) | — |
 | Fig. 5 | `fig5()` | `Fig5_interpret` (`a_trait_prevalence`, `b_pathway_richness`, `c_microdiversity`) | `supplementary_data/Supplementary_Data_7_GVMAG_functional_traits.csv` |
 
@@ -98,9 +98,9 @@ following path/initialisation edits were made so that the scripts run from the r
    from the working tree; the deposited package contains **every** sheet, so both reads now resolve to
    `processed_tables/figure_source_data/` and `rd` / `rd59` are the same function.
 2. **Three sheet renames** introduced when the deposit was assembled are mapped in `SHEET_ALIAS`:
-   `Fig3_validate::e_permutation_importance` → `ExtendedDataFig3_global_robustness::e_permutation_importance`;
-   `Fig3_validate::f_year_assignments` → `Fig3_validate::e_year_assignments`;
-   `Fig3_validate::g_per_phylotype` → `Fig3_validate::f_per_phylotype`. The values were verified to be
+   `Fig3_validate::e_permutation_importance` -> `ExtendedDataFig3_global_robustness::e_permutation_importance`;
+   `Fig3_validate::f_year_assignments` -> `Fig3_validate::e_year_assignments`;
+   `Fig3_validate::g_per_phylotype` -> `Fig3_validate::f_per_phylotype`. The values were verified to be
    identical (same rows and numbers).
 3. **`polb_cti` import (Fig. 2d).** The original job imported `polb_cti.timeseries` from a sibling pipeline.
    The pipeline is not part of the deposit, so the import is optional (`DINDEX_POLB_CTI`); without it an

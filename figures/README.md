@@ -30,7 +30,7 @@ matrix (S1, S2) are built from the deposited tree files and the trait table; the
 the zonal/band trajectories (S3) combine the deposited 2 degree model-average fields with the per-model
 gridded maps in `processed_tables/figure_source_data/SupplementaryFig3_model_maps.npz`; the pN/pS panel (S4)
 reads the deposited test tables; the association network (S5) reads the deposited edge and node tables.
-Supplementary Fig. 6 (pathway gene-copy heatmap) is an author-drawn asset that is not regenerated here.
+Supplementary Figs 1-5 are generated from the deposited source-data workbooks.
 The submitted documents in the manuscript package carry the final versions of all six.
 
 ## Rendering environment

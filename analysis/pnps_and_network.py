@@ -1,4 +1,4 @@
-""" correction of the pN/pS order contrasts, and rebuilt Supplementary Figs 4-5.
+"""Compute pN/pS order contrasts across coverage thresholds and build Supplementary Figs 4-5.
 
 Two defects in the / pN/pS analysis are corrected here.
 
@@ -119,7 +119,7 @@ with pd.ExcelWriter(P.outdir(P.OUT / "supplementary_tables") / "Supplementary_Ta
         SUPP_XLS.parse("A_allgene_order_tests").to_excel(w, sheet_name="supplementary_allgene_order_tests", index=False)
     else:
         print("note: the deposited Supplementary_Table_14_pNpS.xlsx has no 'A_allgene_order_tests' sheet "
-              "(the superseded predecessor workbook is not part of the deposit); "
+              ""
               "sheet 'supplementary_allgene_order_tests' is not rewritten.")
 
 # --------------------------------------------------------------------- Supplementary Fig. 4 ()

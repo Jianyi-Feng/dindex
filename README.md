@@ -56,7 +56,7 @@ It therefore contains, next to the toolkit, the study-specific analysis code (`a
 those analyses start from (`raw_tables/`), the deposited derived tables (`processed_tables/`, including
 Supplementary Data 1–14, Supplementary Tables 1–20 and the per-figure source data) and the production figure
 code (`figures/scripts/`, main Figs. 1–5 and Extended Data Figs. 1–9). `docs/REPRODUCING_FIGURES.md` walks
-through the full chain raw table → analysis script → processed table → figure and states which archive
+through the full chain raw table -> analysis script -> processed table -> figure and states which archive
 provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of every tracked file except itself (219 entries), so a download can be checked row by row.
 
 ---
@@ -71,9 +71,9 @@ provides which raw input; `MANIFEST_sha256.csv` records the size and SHA-256 of 
 | `docs/` | Adaptable Methods paragraph (`METHODS_TEMPLATE.md`), reporting checklist, and the end-to-end reproduction guide (`REPRODUCING_FIGURES.md`) |
 | `examples/` | Worked SPOT + Tara example and a small toy count table for the CLI |
 | `raw_tables/` | **Raw input tables** used by the manuscript analyses (sample-level D values, Tara predictors, CMIP6 latitude–year field, network edge/node lists, rhodopsin metadata) |
-| `analysis/` | Analysis scripts, including `Predict_D-index_noCO3.py` (the final seven-predictor framework; needs optional external inputs, see the file header): SPOT time series, heatwave inference, Tara calibration and validation, CMIP6 projections and dominance fronts, genome tables, pN/pS and the association network |
+| `analysis/` | Analysis scripts, including `Predict_D-index.py` (the final seven-predictor framework; needs optional external inputs, see the file header): SPOT time series, heatwave inference, Tara calibration and validation, CMIP6 projections and dominance fronts, genome tables, pN/pS and the association network |
 | `processed_tables/` | **Analysis and figure output tables**: Supplementary Data 1–14 (including the curated gene list, Data 14), Supplementary Tables 1–20, figure source data for main Figs. 1–5 and Extended Data Figs. 1–9, model and statistics tables, genome microdiversity, phylogenies, gridded CMIP6 fields |
-| `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5, Extended Data Figs. 1–9 and Supplementary Figs. 1–5 (Supplementary Fig. 6 is an author-drawn asset); see `figures/README.md` |
+| `figures/` | Figure-generation scripts: `figures/scripts/` holds the Nature-spec production scripts for main Figs. 1–5, Extended Data Figs. 1–9 and Supplementary Figs. 1–5; see `figures/README.md` |
 | `outputs/` | Created at run time by the analysis and figure scripts (not tracked by git) |
 | `RUN.md`, `run_checks.sh` | How to verify and rerun the package on any machine |
 
@@ -181,7 +181,7 @@ Data availability statements, following the manuscript:
 - **Previously released 0.2–1.2 µm size-fraction samples** — BioProject
   [`PRJNA814250`](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA814250)
 - **Nucleocytoviricota and Mirusviricota MAGs** (nucleotide and protein sequences) — figshare,
-  [`https://doi.org/10.6084/m9.figshare.34419060`](https://doi.org/10.6084/m9.figshare.34419060)
+  [`https://doi.org/10.6084/m9.figshare.34419060.v7`](https://doi.org/10.6084/m9.figshare.34419060.v7)
 - **Tara Oceans metagenomes** — ENA `PRJEB1787`, `PRJEB1788`, `PRJEB9740`
 - **Tara Oceans 18S V9 OTU table** — Zenodo,
   [`https://doi.org/10.5281/zenodo.3768510`](https://doi.org/10.5281/zenodo.3768510)
@@ -192,7 +192,7 @@ Data availability statements, following the manuscript:
 
 The observation tables needed to rerun the analyses ship with this repository (`raw_tables/` and
 `processed_tables/`), so no extra download is required to get started. The map and projection scripts need six gridded CMIP6 files (`cmip6_grid.npz`,
-`cmip6_maps_2deg.npz`, `cmip6_aoa_2deg.npz` and the `archived__*` variants listed in
+`cmip6_maps_2deg.npz`, `cmip6_aoa_2deg.npz` listed in
 `tools/paths.py`), which are too large to track here; they are in the figshare deposit under
 `07_CMIP6_gridded_fields/`. `RUN.md` says which scripts need them.
 

@@ -23,5 +23,5 @@ biopython>=1.81        # tree parsing for Supplementary Figs. 1-2
 # tests
 pytest>=7
 
-# optional: PDF text-layer and label-collision audits
+# optional: PDF text-layer and label-collision checks
 PyMuPDF>=1.24,<2.0

@@ -218,9 +218,9 @@ rec("D", "Tara temperature at D=0, femto", t0f, n=len(t), ci_low=np.percentile(b
 
 # station-blocked and basin-blocked cross-validation
 t["log_chl"] = np.log10(t.chlorophyll_a)
-for col in ["CO3", "PO4", "NO3", "Si", "Fe"]:
+for col in ["PO4", "NO3", "Si", "Fe"]:
     t["log_" + col] = np.log10(t[col].clip(lower=t[col][t[col] > 0].min() / 2))
-FEAT = ["temperature", "salinity", "log_chl", "log_CO3", "log_PO4", "log_NO3", "log_Si", "log_Fe", "femto"]
+FEAT = ["temperature", "salinity", "log_chl", "log_PO4", "log_NO3", "log_Si", "log_Fe", "femto"]
 X = t[FEAT].to_numpy(); yD = t.D_index.to_numpy(); yL = t.L.to_numpy()
 groups = t.station_id.to_numpy(); basins = t.ocean_basin.to_numpy()
 

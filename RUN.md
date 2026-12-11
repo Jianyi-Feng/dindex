@@ -26,7 +26,6 @@ Any failing step prints its reason, and a summary is given at the end.
 |---|---|---|
 | `src/`, `R/`, `tests/`, `examples/` | yes | only uses observation tables in `raw_tables/` |
 | `analysis/inherited/dindex_analyses*.py` | yes | inputs = `raw_tables/` |
-| `analysis/tara_*.py`, `nested_cv_without_pigment.py`, `lobo_predictions.py` | yes | inputs = `raw_tables/Tara_observed_Dindex.csv` etc. |
 | `analysis/pre2014_pair_derivation.py`, `pnps_and_network.py`, `assemble_supplementary_data.py` | yes | inputs = `raw_tables/` + `processed_tables/` |
 | `analysis/cmip6_extract.py` | needs external input | raw CMIP6 model output (not distributed; see file header) |
 | `analysis/cmip6_analyses.py`, `cmip6_gridded_analyses.py`, `cmip6_aoa_fronts.py`, `climate_velocity_comparison.py` | needs the `*.npz` grids | grids are too large and live in the data deposit (see README) |
@@ -35,7 +34,7 @@ Any failing step prints its reason, and a summary is given at the end.
 
 `tools/check_data_layout.py` also lists the repository-external inputs together with the scripts that reference them together with the scripts that
 reference them (the three `.npz` CMIP6 grids, the optional external inputs of
-`analysis/Predict_D-index_noCO3.py`, and the optional figure-script inputs).
+`analysis/Predict_D-index.py`, and the optional figure-script inputs).
 
 ## Path conventions
 

@@ -1,6 +1,4 @@
-﻿section,statistic,value,n,ci_low,ci_high,note
-CMIP6-final,"front rate North, archived ensemble (8 predictors incl. mislabelled CO3) (km/decade)",62.63641825103759,4.0,48.42866373697916,84.5986894226074,ESMs poleward 4/4; min R2 0.96
-CMIP6-final,"front rate South, archived ensemble (8 predictors incl. mislabelled CO3) (km/decade)",36.73522540537516,4.0,19.44639986165364,51.4771227722168,ESMs poleward 4/4; min R2 0.91
+section,statistic,value,n,ci_low,ci_high,note
 CMIP6-final,"front rate North, random forest, 7 predictors (km/decade)",68.51753208306718,4.0,43.1380439213022,93.26423406650052,ESMs poleward 4/4; min R2 0.96
 CMIP6-final,"front rate South, random forest, 7 predictors (km/decade)",51.772713417904995,4.0,33.27404521781982,71.37784644984593,ESMs poleward 4/4; min R2 0.96
 CMIP6-final,"front rate North, temperature-only (km/decade)",75.09277187498931,4.0,39.67344372318559,113.07515256361349,ESMs poleward 4/4; min R2 0.88

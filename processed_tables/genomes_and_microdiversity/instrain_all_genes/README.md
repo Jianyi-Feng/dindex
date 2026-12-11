@@ -34,7 +34,7 @@ All tables in `tables/instrain_all_genes/` (mirrored in `(external path, not dis
 | `SPOT_GV_genes_pathway_for_Instrain.csv` | flags which genes the curated build already covers |
 | `(external path, not distributed)` | sample date, size fraction, season, phase |
 
-**Gene → MAG.** Every gene id is `<MAG>_contig_<n>_<k>` and `scaffold` is
+**Gene -> MAG.** Every gene id is `<MAG>_contig_<n>_<k>` and `scaffold` is
 `<MAG>_contig_<n>`, so the MAG is the scaffold with `_contig_<n>` stripped. Result:
 **786,133 / 786,133 records resolve, 0 by the gene-id fallback, 0 outside the taxonomy.**
 
@@ -58,7 +58,7 @@ Identical to the curated build; see that README for the full derivation.
 * **Definedness**: `pNpS_variants` exists only when `SNV_S_count ≥ 1`. Verified exactly on
   the full gene set: **124,071 observations have a pN/pS and exactly the same 124,071 have
   `SNV_S_count ≥ 1`**. The remaining 662,062 records split into 333,891 with an explicit
-  `SNV_S_count = 0` (variants called, none synonymous → no pS denominator) and 328,171 with
+  `SNV_S_count = 0` (variants called, none synonymous -> no pS denominator) and 328,171 with
   a completely blank SNV/SNS block (no variant called at all).
 * **Derivation re-verified on all genes**, not just the curated list: the identity
   `pNpS_variants == dNdS_substitutions × (SNV_N × SNS_S) / (SNV_S × SNS_N)` holds exactly on
@@ -185,8 +185,8 @@ raw contrast is annotation status.
 per-sample medians so the time series can be inspected directly. **These are descriptive
 only** — the unit is the sample, and genes recur across samples, so no *P* values are
 attached. For orientation: within the viral (0.02–0.2 µm) fraction the per-sample median
-pN/pS is similar in pre and heatwave samples for both Imitervirales (0.229 → 0.252) and
-Algavirales (0.140 → 0.126), while the micro/nanoplankton fraction sits much higher in both
+pN/pS is similar in pre and heatwave samples for both Imitervirales (0.229 -> 0.252) and
+Algavirales (0.140 -> 0.126), while the micro/nanoplankton fraction sits much higher in both
 orders; a formal test needs a paired, gene-matched design and has not been run here.
 
 ## 6. Files

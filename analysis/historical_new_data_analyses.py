@@ -1,4 +1,4 @@
-"""Audit the 21 September data deposit and build source-auditable  outputs.
+"""Process deposited microdiversity, pN/pS, and association-network tables.
 
 This script restores only analyses supported by the deposited row-level or finalized
 machine-readable results. It deliberately keeps CCA/Mantel and rhodopsin phylogeny/
@@ -324,7 +324,7 @@ fig.savefig(FIG / "SupplementaryFig5_association_network.png", dpi=300,
 plt.close(fig)
 
 
-# --------------------------------------------------------------------- audit report
+# --------------------------------------------------------------------- summary report
 allgene_a = target[target["tier"] == "A"].iloc[0]
 allgene_d = target[target["tier"] == "D"].iloc[0]
 genome_a = target_g[target_g["tier"] == "A"].iloc[0]
@@ -332,7 +332,7 @@ genome_d = target_g[target_g["tier"] == "D"].iloc[0]
 curated_d = cp_order[(cp_order["tier"] == "D") & (cp_order["scope"] == "all curated genes") &
                      (cp_order["unit_of_analysis"].str.startswith("gene"))].iloc[0]
 
-report = f"""#  new-data audit and restored analyses
+report = f"""# Data processing summary
 
 Data assessed: `raw_tables/` as available on 21 September 2026.
 

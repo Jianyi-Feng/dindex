@@ -6,9 +6,9 @@ from scipy import stats
 HERE = Path(__file__).resolve().parent
 tara = pd.read_csv(HERE.parents[1] / "data/Tara_observed_Dindex.csv")
 tara = tara[tara.D_index_qc == "ok"]
-st = tara.groupby("station_id")[["latitude", "longitude", "temperature", "salinity", "chlorophyll_a", "CO3", "PO4", "NO3", "Si", "Fe"]].mean()
-z = np.load(HERE / "archived__cmip6_grid.npz"); cols = list(z["columns"]); c = {k: i for i, k in enumerate(cols)}
-PAIRS = [("temperature", "Temperature"), ("salinity", "Salinity"), ("chlorophyll_a", "ChlorophyllA"), ("CO3", "CO3"),
+st = tara.groupby("station_id")[["latitude", "longitude", "temperature", "salinity", "chlorophyll_a", "PO4", "NO3", "Si", "Fe"]].mean()
+z = np.load(HERE / "cmip6_grid.npz"); cols = list(z["columns"]); c = {k: i for i, k in enumerate(cols)}
+PAIRS = [("temperature", "Temperature"), ("salinity", "Salinity"), ("chlorophyll_a", "ChlorophyllA"),
          ("PO4", "PO4"), ("NO3", "NO3"), ("Si", "Si"), ("Fe", "Iron")]
 def xyz(lat, lon):
     la, lo = np.radians(lat), np.radians(lon)

@@ -1,5 +1,5 @@
-"""Fronts recomputed from grid cells inside the area of applicability only (unweighted 7-predictor DI, CO3 excluded
-because CMIP6 and Tara carbonate differ in units). Appends to cmip6_gridded_statistics.csv."""
+"""Fronts recomputed from grid cells inside the seven-predictor environmental-support domain.
+Appends to cmip6_gridded_statistics.csv."""
 import runpy, numpy as np, pandas as pd
 from pathlib import Path
 HERE = Path(__file__).resolve().parent

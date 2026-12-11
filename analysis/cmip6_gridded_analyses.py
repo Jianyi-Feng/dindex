@@ -5,8 +5,7 @@
 3  Area of applicability (Meyer & Pebesma 2021): dissimilarity of each grid cell to the Tara calibration data.
 4  Sensitivity projections refitted on Tara and applied to the gridded predictors:
      a  temperature-only log-ratio model   ln(I/A) ~ T + size class
-     b  random forest, 8 predictors        (reimplementation of the supplied design)
-     c  random forest, 7 predictors        (carbonate removed: CMIP6 and Tara CO3 differ in units)
+     b  random forest, 7 predictors        (seven environmental predictors)
    For each: D per size class, averaged over size classes, zonal means, fronts and poleward rates per ESM.
 """
 from pathlib import Path
@@ -71,9 +70,9 @@ tara = pd.read_csv(DATA_ROOT / "data/Tara_observed_Dindex.csv")
 tara = tara[tara.D_index_qc == "ok"].copy()
 tara["femto"] = (tara.size_fraction == "Femto-size").astype(int)
 tara["L"] = np.log((tara.I_relative + EPS) / (tara.A_relative + EPS))
-ENV_T = ["temperature", "salinity", "chlorophyll_a", "CO3", "PO4", "NO3", "Si", "Fe"]
-ENV_M = ["Temperature", "Salinity", "ChlorophyllA", "CO3", "PO4", "NO3", "Si", "Iron"]
-LOGV = {"chlorophyll_a", "CO3", "PO4", "NO3", "Si", "Fe"}
+ENV_T = ["temperature", "salinity", "chlorophyll_a", "PO4", "NO3", "Si", "Fe"]
+ENV_M = ["Temperature", "Salinity", "ChlorophyllA", "PO4", "NO3", "Si", "Iron"]
+LOGV = {"chlorophyll_a", "PO4", "NO3", "Si", "Fe"}
 floors = {v: tara.loc[tara[v] > 0, v].min() / 2 for v in LOGV}
 
 
@@ -147,7 +146,7 @@ np.savez_compressed(HERE / "cmip6_maps_2deg.npz", D2000=G["2000-2009"], D2090=G[
 
 # ------------------------------------------------------------------ 3: area of applicability
 imp = pd.read_csv(DATA_ROOT / "analysis/tara_oof_permutation_importance.csv").set_index("feature")["mean"].clip(lower=0)
-w_map = {"temperature": "temperature", "salinity": "salinity", "log_chl": "chlorophyll_a", "log_CO3": "CO3",
+w_map = {"temperature": "temperature", "salinity": "salinity", "log_chl": "chlorophyll_a", 
          "log_PO4": "PO4", "log_NO3": "NO3", "log_Si": "Si", "log_Fe": "Fe"}
 W = np.array([imp.get(k, 0) for k in w_map], float)  # order follows ENV_T
 mu, sd = Xt.mean(0), Xt.std(0)
@@ -182,7 +181,7 @@ def di(X, weights, use, Z, dmean):
 
 AOA_SPECS = {"importance-weighted, 8 predictors": (W, np.arange(8)),
              "unweighted, 8 predictors": (np.ones(8), np.arange(8)),
-             "unweighted, 7 predictors (no CO3)": (np.ones(8), np.array([0, 1, 2, 4, 5, 6, 7]))}
+             "unweighted, 7 predictors": (np.ones(8), np.array([0, 1, 2, 4, 5, 6, 7]))}
 aoa_rows = []
 aoa_maps = {}
 for spec, (wts, use) in AOA_SPECS.items():
@@ -201,7 +200,7 @@ for spec, (wts, use) in AOA_SPECS.items():
                                  share_all=float((inside * wlat).sum() / wlat.sum()),
                                  share_near_front=float((inside * wlat)[near].sum() / wlat[near].sum()),
                                  share_polar=float((inside * wlat)[polar].sum() / wlat[polar].sum())))
-            if spec == "unweighted, 7 predictors (no CO3)":
+            if spec == "unweighted, 7 predictors":
                 gi = ((lat + 90) // 2).astype(int).clip(0, 89); gj = ((a[:, C["longitude"]] + 180) // 2).astype(int).clip(0, 179)
                 s_ = np.zeros((90, 180)); n_ = np.zeros((90, 180)); np.add.at(s_, (gi, gj), inside); np.add.at(n_, (gi, gj), 1)
                 with np.errstate(invalid="ignore"):
@@ -232,7 +231,7 @@ def rf_fit(use):
 
 
 RF = {"random forest, 8 predictors": (rf_fit(np.arange(8)), np.arange(8)),
-      "random forest, 7 predictors (no CO3)": (rf_fit(np.array([0, 1, 2, 4, 5, 6, 7])), np.array([0, 1, 2, 4, 5, 6, 7]))}
+      "random forest, 7 predictors": (rf_fit(np.arange(7)), np.arange(7))}
 sens_fronts = {k: [] for k in ["supplied ensemble, 2-degree cells", "temperature-only", *RF]}
 agg_rows = []
 for esm in ESMS:

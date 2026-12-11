@@ -9,7 +9,7 @@ working tree, which used the flat layout::
     data/            analysis/         manuscript/
     supplementary/   external/         archive/supplementary/
 
-The published repository ships a different (auditable) layout::
+The published repository ships the following layout::
 
     raw_tables/      processed_tables/{supplementary_data, supplementary_tables,
                                       figure_source_data, model_and_statistics,
@@ -45,7 +45,7 @@ outputs, e.g. for a clean-room run::
 
 The ``*.npz`` gridded CMIP6 arrays are **not** part of the git repository
 (they exceed the GitHub size limit); download them from the figshare deposit
-(DOI 10.6084/m9.figshare.34419060, folder ``07_CMIP6_gridded_fields/``) and put
+(DOI 10.6084/m9.figshare.34419060.v7, folder ``07_CMIP6_gridded_fields/``) and put
 them in ``processed_tables/cmip6_gridded_fields/``.  :func:`require_gridded`
 reports exactly which files are missing.
 """
@@ -101,7 +101,7 @@ GRIDDED_FIELDS = (
 #:   * plain moves      -- ``data/X.csv`` now lives in ``raw_tables/X.csv``;
 #:   * table renames    -- the working-tree copies ``analysis/X.csv`` were
 #:     published under ``processed_tables/model_and_statistics/`` and, when a
-#:     later revision superseded them, with an ``inherited__`` prefix that marks
+#:     subsequent analysis scripts updated them, with an ``inherited__`` prefix that marks
 #:     them as carried over unchanged from the previous submission;
 #:   * deposit moves    -- ``archive/supplementary/*.xlsx`` were published as
 #:     ``processed_tables/supplementary_tables/*.xlsx`` (Supplementary Table
@@ -250,7 +250,7 @@ def resolve(name: str) -> Path:
             f"{name} -> {path} (missing).\n"
             f"The file is part of the repository; if you are running from a partial "
             f"checkout, restore {path.parent} from the deposit (figshare DOI "
-            f"10.6084/m9.figshare.34419060)."
+            f"10.6084/m9.figshare.34419060.v7)."
         )
     return path
 
@@ -274,7 +274,7 @@ def require_gridded(*names: str) -> list:
         raise FileNotFoundError(
             "Missing gridded CMIP6 array(s) in "
             f"{CMIP6}: {', '.join(absent)}.\n"
-            "Download them from the figshare deposit (DOI 10.6084/m9.figshare.34419060, "
+            "Download them from the figshare deposit (DOI 10.6084/m9.figshare.34419060.v7, "
             "folder 07_CMIP6_gridded_fields/) and copy them into that directory. "
             "RUN.md lists the six files."
         )

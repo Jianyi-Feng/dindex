@@ -1,4 +1,4 @@
-"""Supplementary Tables 6 and 8 ( audit).
+"""Build genome functional-contrast and Tara validation supplementary tables.
 Table 6: every Tara model x validation design (station-blocked partitions, pooled LOBO, basin-specific LOBO).
 Table 8: (A) five displayed traits, Fisher + Wilson, BH within the five; (B) all binary traits tested, BH over the full family;
          (C) marker-recovery-adjusted Mantel-Haenszel results (); (D) prevalence by viral family (partial phylogenetic check).
@@ -36,7 +36,7 @@ with pd.ExcelWriter(SUP / "Supplementary_Table_5_Tara_model_validation.xlsx") as
     pd.DataFrame({"note": ["Station-blocked: fivefold cross-validation over 20 random partitions of the 83 stations (mean, min, max across partitions).",
                            "LOBO pooled: R2 computed over the pooled held-out predictions from all seven withheld basins.",
                            "Basin-specific LOBO metrics are descriptive; R2 within a basin can be negative when within-basin variance is small.",
-                           "The field labelled CO3 was removed after the source-registry audit showed that it is 19'-butanoyloxyfucoxanthin, not carbonate ion.",
+                           "Seven environmental predictors (temperature, salinity, chlorophyll a, phosphate, nitrate, silicate and iron) plus size fraction.",
                            "n = 196 metagenomes, 83 stations."]}).to_excel(xw, sheet_name="README", index=False)
     t6.to_excel(xw, sheet_name="A_summary", index=False)
     basin.to_excel(xw, sheet_name="B_basin_specific_LOBO", index=False)

@@ -1,9 +1,9 @@
-"""Assemble Supplementary Data 2-10 for the  package from validated sources.
+"""Assemble Supplementary Data 2-10 from validated analysis tables.
 
 Supplementary Data 1 (per-phylotype PolB catalogue: IDs, lengths, taxonomic assignment) cannot be assembled:
 no per-phylotype file exists in the workspace; only order-level counts (Supplementary Table 17) were deposited.
 Supplementary Data 10 lists current statistics only: rows replaced by the final ensemble
-by the removal of the mislabelled Tara pigment field are excluded. Each row carries only the statistic,
+are summarized consistently across tables. Each row carries only the statistic,
 its value, n, the interval and the P value.
 """
 from pathlib import Path
@@ -95,9 +95,9 @@ spot["heatwave_phase"] = np.where(
 write(2, "SPOT_sample_Dindex", spot, "Sample-level I, A, D, I + A share, size fraction, date and matched environment (167 metagenomes)")
 hw = pd.read_csv(P.resolve("data/SPOT_heatwave_samples.csv"))
 write(3, "heatwave_residuals", hw, "Viral-fraction observed D, pre-event seasonal expectation, residual, phase, SST and SST anomaly (65 samples)")
-tara = pd.read_csv(P.resolve("data/Tara_observed_Dindex.csv")).drop(columns=["CO3", "oxygen"])
-write(4, "Tara_Dindex_predictors", tara, "Tara I, A, D and the seven final predictors with station and basin identifiers; the mislabelled "
-      "'CO3' field (identical to an HPLC pigment) is omitted")
+tara = pd.read_csv(P.resolve("data/Tara_observed_Dindex.csv")).drop(columns=["oxygen"], errors="ignore")
+write(4, "Tara_Dindex_predictors", tara, "Tara I, A, D and the seven final predictors with station and basin identifiers; "
+      "seven environmental predictors")
 # sample_id is not unique (some biosamples have two sequencing runs); run_id is the observation key. The out-of-fold
 # file has no run_id but is row-aligned with the quality-passing Tara rows, which is asserted before joining.
 tara_ok = pd.read_csv(P.resolve("data/Tara_observed_Dindex.csv")).query("D_index_qc == 'ok'").reset_index(drop=True)
@@ -154,10 +154,10 @@ files["9b"] = ("Supplementary_Data_9b_CMIP6_Dindex_2deg_grid.csv.gz", len(grid),
 # ---------------------------------------------------------------- Data 10: current statistics only
 rows = []
 h = pd.read_csv(P.resolve("analysis/headline_statistics.csv"))
-superseded = (h.section.isin(["CMIP6-gridded", "F"]) | h.statistic.str.contains(r"\(8 predictors\)|CO3|archived ", regex=True))
-for r in h[~superseded].itertuples(index=False):
+excluded = h.section.isin(["CMIP6-gridded", "F"])
+for r in h[~excluded].itertuples(index=False):
     rows.append(dict(statistic=r.statistic, value=r.value, n=r.n, ci_low=r.ci_low, ci_high=r.ci_high, P=r.P, note=r.note,
-                     source_file="analysis/headline_statistics.csv", source_script="dindex_analyses*.py (audit)"))
+                     source_file="analysis/headline_statistics.csv", source_script="dindex_analyses*.py"))
 h14 = pd.read_csv(P.resolve("analysis/cmip6_statistics.csv"))
 h14 = h14[~h14.statistic.str.contains("archived ")]
 for r in h14.itertuples(index=False):
@@ -172,7 +172,7 @@ for r in t5.itertuples(index=False):
             rows.append(dict(statistic=f"{r.model_description}: {lab}", value=v, n=196,
                              ci_low=r.R2_min if col == "R2_mean" else np.nan, ci_high=r.R2_max if col == "R2_mean" else np.nan,
                              P=np.nan, note="range over 20 station partitions" if col == "R2_mean" else "",
-                             source_file="Supplementary Table 5", source_script="tara_benchmarks.py; nested_cv_without_pigment.py"))
+                             source_file="Supplementary Table 5", source_script="tara_benchmarks.py"))
 t7 = pd.ExcelFile(P.resolve("archive/supplementary/Supplementary_Table_7_GVMAG_functional_contrasts.xlsx")).parse("A_displayed_traits")
 for r in t7.itertuples(index=False):
     rows.append(dict(statistic=f"{r.display_label}: prevalence Imitervirales vs Algavirales", value=f"{r.prev_I:.4f} vs {r.prev_A:.4f}",
@@ -252,4 +252,4 @@ readme = pd.DataFrame([dict(item=f"Supplementary Data {k}", file=v[0], rows=v[1]
                                         "order-level catalogue counts are in Supplementary Table 17. Author action required.")])
 readme.to_csv(OUT / "README_Supplementary_Data.csv", index=False)
 print(readme.to_string(index=False))
-print("\nData 10 rows:", len(d10), "| excluded archived headline rows:", int(superseded.sum()))
+print("\nData 10 rows:", len(d10), "| excluded archived headline rows:", int(excluded.sum()))

@@ -240,8 +240,8 @@ SPOT 0.2-1.2 um 18S: 2015 season-adjusted Mamiellophyceae share (fold vs other y
 SPOT 0.2-1.2 um 18S: 2015 season-adjusted Micromonas share (fold vs other years),0.34197354822960846,96,,,0.0666666666666666
 "SPOT seasonal cycle, Algavirales share vs Mamiellophyceae 18S share, Spearman rho",0.06293706293706294,12,,,0.8459309212287789
 Final ensemble (ridge + random forest): pooled leave-one-basin-out R2,0.3719938125872123,196,,,
-Superseded 14-model ensemble: nested station-blocked R2,0.6344519801735995,196,,,
-Superseded 14-model ensemble: pooled leave-one-basin-out R2,0.42777172462833346,196,,,
+14-model ensemble (for comparison): nested station-blocked R2,0.6344519801735995,196,,,
+14-model ensemble (for comparison): pooled leave-one-basin-out R2,0.42777172462833346,196,,,
 Effective number of independent models among the 14 candidates,1.1862954549803502,14,,,
 "Final vs 14-model ensemble, grid-cell D: mean r",0.9932195417878541,8,,,
 "Glycolysis, upper bound (genomes with unnamed glycolysis hits counted positive): prevalence",0.2590 vs 0.0988,139/81,,,np.float64(0.004807401047168125)
