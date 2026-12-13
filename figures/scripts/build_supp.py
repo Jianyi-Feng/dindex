@@ -307,7 +307,7 @@ def s3():
     ag = fig.add_axes([0.075, 0.075, 0.24, 0.257]); ag.axhline(0, color=LT, lw=0.5)
     for o, c in (('Imitervirales', G.IMI), ('Algavirales', G.ALG)):
         for dec, ls in (('2000-2009', '-'), ('2090-2099', (0, (3, 1.5)))):
-            g_ = prof[(prof.order == o) & (prof.decade == dec)].groupby('lat1').v.mean()
+            g_ = prof[(prof.order == o) & (prof.decade == dec)].groupby('latitude_deg').v.mean()
             ag.plot(g_.values, g_.index, color=c, ls=ls, lw=0.9)
     ag.set_xlabel('Predicted relative abundance'); ag.set_ylabel('Latitude (\u00b0)'); ag.set_yticks(range(-90, 91, 30))
     ag.set_title('Zonal means', loc='left', x=0.10); ag.set_xlim(0.1, 1.0); ag.set_xticks([0.2, 0.4, 0.6])
