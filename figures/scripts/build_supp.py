@@ -106,6 +106,7 @@ def s1():
     hm = pd.DataFrame(itol(PHY / 'SPOT_NCLDV_tree_adding_heatmap.txt'))
     hm.columns = hm.iloc[0]; hm = hm.iloc[1:].set_index('genome').astype(float)
     MK = ['MCP', 'SFII', 'A32', 'VLTF3', 'PolB', 'TFIIB', 'TopoII', 'PNAPS', 'PNAPL']
+    MKL = ['MCP', 'SFII', 'A32', 'VLTF3', 'PolB', 'TFIIB', 'TopoII', 'RNAS', 'RNAPL']
     cm = mpl.colors.LinearSegmentedColormap.from_list('cn', ['#FFFFFF', '#C3CAD6', '#6C7A90', G.INK])
     r0 = 1.04; w = 0.03
     for j, mkr in enumerate(MK):
@@ -130,7 +131,7 @@ def s1():
                        [Line2D([], [], ls='none', marker='|', color=DK, ms=4, mew=0.5, label='This study'),
                         Line2D([], [], ls='none', marker='o', color=DK, ms=1.6, label='Support > 95%')],
                loc='lower left', bbox_to_anchor=(0.012, 0.015), ncol=5, fontsize=5.5,
-               title='Marker copies (rings, inner to outer: ' + ', '.join(MK) + ')', title_fontsize=5.5,
+               title='Marker copies (rings, inner to outer: ' + ', '.join(MKL) + ')', title_fontsize=5.5,
                columnspacing=0.9, handlelength=1, handletextpad=0.3, alignment='left')
 
     tb = Phylo.read(str(PHY / 'SPOT_GOEV_Endogenous_mirus_MCP_trimal_gt0.1.aln.treefile'), 'newick')
